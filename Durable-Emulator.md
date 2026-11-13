@@ -1,0 +1,42 @@
+A normal emulator writes your save to disk when it gets around to it. If it crashes first, the save on disk can fall behind what the server knows, which can lose or duplicate a Pokémon. The durable build of melonDS 1.1 for Linux closes that gap. It's optional, and is mainly used for testing.
+
+## What it does
+
+- Every save write the game makes is stored safely on disk, with two checked copies, before the game continues.
+- If the disk write fails, the emulator stops instead of carrying on.
+- After a crash, it repairs a half-finished write on the next start. Anything it can't explain stays untouched.
+- Savestates and loading another save mid-game are refused.
+
+It needs an ext4, Btrfs or XFS disk that honours `fsync`. Memory and network filesystems are refused.
+
+## Build
+
+```sh
+bash scripts/build-emulator.sh
+```
+
+Or build the container, which also runs the crash and fault tests without any ROMs or saves:
+
+```sh
+docker build -f emulator/Dockerfile -t dswt-emulator-builder .
+```
+
+## Run
+
+Start each save through the launcher. It locks the save and refreshes its randomness before the emulator opens:
+
+```sh
+python3 scripts/run-emulator.py --save game/device-test/a.sav --target us-rev1 \
+  --store-tool game/save-store-build/dswt-save-store -- /path/to/melonDS /path/to/game.nds
+```
+
+`--target` is the game: `us-rev0`, `us-rev1`, `europe`, `diamond-us-rev5`, `pearl-us-rev5`, `heartgold-us-rev0` or `soulsilver-us-rev0`. The emulator's save file name must match `--save`.
+
+Each save has a private `.dswt` recovery folder and lock beside it. Keep them together, and never restore an older copy.
+
+## Limits
+
+- These are process and system-call tests. They don't simulate pulling the power on a real machine.
+- Physical DS support is still to come.
+
+The emulator patch is GPL. Keep [`emulator/NOTICE`](https://github.com/Sayarinu/DSWT/blob/main/emulator/NOTICE) and the matching source with any binary you share.

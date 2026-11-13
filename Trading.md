@@ -1,0 +1,25 @@
+Open the menu and choose **Wonder Trade**. In HeartGold and SoulSilver it's on the touch-screen menu.
+
+A brand-new save may ask you to keep playing for a moment first. The game gathers randomness from your play to secure your connection.
+
+## Make a trade
+
+1. Choose **Wonder Trade**, pick a party Pokémon and confirm. It leaves your party and waits on the server.
+2. Keep playing. Come back whenever you like.
+3. Choose **Collect result**. The game shows what you received and saves it to your party, or your PC if your party is full. If nobody has matched yet, your Pokémon keeps waiting.
+
+Before a match, **Cancel offer** gives your Pokémon back. You can offer one Pokémon at a time per save.
+
+## Good to know
+
+- **Trade evolutions** happen when you collect, and the Pokémon keeps its moves.
+- **Every game trades with every other.** A Pokémon is only sent to a game that can hold it. A Platinum-only form, for example, never goes to Diamond or Pearl.
+- **Full party and PC?** Your result waits until you make space, then collect again.
+- **You can't offer** an Egg, a Pokémon holding mail, one with a ball capsule, your last Pokémon that can battle, or an exact copy of a Pokémon you already have.
+- **Illegal Pokémon are refused.** The server checks every offer and gives refused Pokémon back. The check screens offers; it can't promise every Pokémon you receive is legitimate.
+
+## Privacy
+
+The server keeps a random ID for your save, a protected password-like credential, the Pokémon you trade with their trainer details, and your trade history. It uses them to prove ownership and recover trades. Your save file is never uploaded.
+
+**Next:** [Troubleshooting](Troubleshooting)
