@@ -73,7 +73,7 @@ python3 client/tests/test_tls.py game/tls-tests/tls_probe
 
 These cover the trade engine, journal, recovery gate, wire format, TLS and Pokémon data handling. On a host with a debugger attached, set `ASAN_OPTIONS=detect_leaks=0`.
 
-`scripts/build-recovery-probe.py` builds a separate test ROM that checks the game's save guards and that a party delivery is built identically twice.
+Scripts used only for testing live in your local, gitignored `testing-scripts/` folder. `testing-scripts/build-recovery-probe.py`, for example, builds a separate test ROM that checks the game's save guards and that a party delivery is built identically twice.
 
 ## In the game
 
