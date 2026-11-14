@@ -30,7 +30,7 @@ python3 scripts/run-emulator.py --save game/device-test/a.sav --target us-rev1 \
   --store-tool game/save-store-build/dswt-save-store -- /path/to/melonDS /path/to/game.nds
 ```
 
-`--target` is the game: `us-rev0`, `us-rev1`, `europe`, `diamond-us-rev5`, `pearl-us-rev5`, `heartgold-us-rev0` or `soulsilver-us-rev0`. The emulator's save file name must match `--save`.
+`--target` is the game's entry in `patches/compatibility.json`, such as `us-rev1`, `europe`, `france`, `germany`, `italy`, `spain`, `diamond-us-rev5` or `heartgold-us-rev0`. The emulator's save file name must match `--save`.
 
 Each save has a private `.dswt` recovery folder and lock beside it. Keep them together, and never restore an older copy.
 

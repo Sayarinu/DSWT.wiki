@@ -22,7 +22,7 @@ python3 tools/bps-patch/patcher.py create --version 0.1.0 \
 python3 tools/bps-patch/patcher.py package game/bundles/0.1.0 --output game/bundles/dswt-0.1.0.zip
 ```
 
-Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` before the next build overwrites it.
+Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` before the next build overwrites it. French, German, Italian and Spanish Platinum targets come from `scripts/port-platinum.py`, run after the production build ([Retail Ports](Retail-Ports)).
 
 Every patch applies to the player's ROM followed by its unpacked game code. HeartGold and SoulSilver compress their code, so this lets their patches copy unchanged code from the player's own ROM; Platinum, Diamond and Pearl have nothing to unpack. Generic BPS patchers can't build that input, which is why only DSWT Patcher is supported.
 

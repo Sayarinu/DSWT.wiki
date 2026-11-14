@@ -34,6 +34,8 @@ Outputs:
 | HeartGold, SoulSilver | `game/pokeheartgold/build/<game>.us/poke<game>.us.nds` |
 | Diamond, Pearl | `game/pokediamond/build/<game>.us/poke<game>.us.nds` |
 
+French, German, Italian and Spanish Platinum aren't built from source: Wonder Trade is added to your own dump instead ([Retail Ports](Retail-Ports)).
+
 HeartGold and SoulSilver builds leave the game code uncompressed, so their patches carry only new code ([Patches and Releases](Patches-and-Releases)).
 
 ## Check the original build
