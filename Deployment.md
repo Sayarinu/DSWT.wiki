@@ -103,4 +103,12 @@ ssh -i ~/.ssh/dswt -L 3000:127.0.0.1:3000 dswt@ADDRESS
 
 Open `http://localhost:3000` and sign in as `admin` with the password in `/opt/dswt/secrets/grafana-admin-password`. Read logs with `docker compose -p dswt logs SERVICE` in `/opt/dswt`. Critical alerts go to Discord.
 
+The **DSWT** dashboard refreshes every 30 seconds:
+
+- **At a glance**: alerts firing, services and database up, time since the last off-site backup, free disk and memory, Pokémon waiting for a partner, trades waiting to be collected, the longest wait, trades completed in the last hour and per minute, and the 95th-percentile response time. Values turn yellow or red at the same limits as the alerts.
+- **Trade backlog**: those queues and waits over time, trades matched and completed per minute, and requests by result.
+- **Requests**, **Backups and storage** and **Host**: response times by operation, refused requests, backup age, the WAL archive size, disk, CPU and memory.
+
+The server has been measured at about 1.2 trades a second (70 a minute). If the backlog keeps growing at that rate while response times stay low, players are trading faster than the server can pair them.
+
 Known gaps: nothing alerts if the server or Prometheus itself is down, so use an outside uptime check. The local log archive grows until the next `deploy` or `tidy`; `DiskPressure` warns at 15% free.
