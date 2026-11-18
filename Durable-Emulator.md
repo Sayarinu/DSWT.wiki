@@ -2,9 +2,10 @@ A normal emulator writes your save to disk when it gets around to it. If it cras
 
 ## What it does
 
-- Every save write the game makes is stored safely on disk, with two checked copies, before the game continues.
+- Every save write the game makes is stored safely on disk before the game continues. Only the changed parts are written, to a log beside the save, so in-game saving runs at normal speed.
+- On exit, and whenever the log grows large, the log is folded into the save and its two checked copies.
 - If the disk write fails, the emulator stops instead of carrying on.
-- After a crash, it repairs a half-finished write on the next start. Anything it can't explain stays untouched.
+- After a crash, the next start replays the log and repairs a half-finished write. Until then the `.sav` file shows the last fold, not the last write. Anything it can't explain stays untouched.
 - Savestates and loading another save mid-game are refused.
 
 It needs an ext4, Btrfs or XFS disk that honours `fsync`. Memory and network filesystems are refused.
