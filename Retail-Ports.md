@@ -1,4 +1,4 @@
-pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, and French, German, Italian and Spanish HeartGold and SoulSilver, are built this way.
+pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, and French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, are built this way.
 
 ## How a port works
 
@@ -66,3 +66,21 @@ The HeartGold menu slot fits 72 pixels and an action button shows about 107. Hea
 
 - **Menu entry:** `WonderTrade_Text_MenuLabel`, which is **ECH. MIRACLE** in French and **INT. PRODIG.** in Spanish.
 - **Buttons:** the Spanish trade button reads **Int. Prodigioso** and the German withdraw button **Zurückziehen**.
+
+## Diamond and Pearl
+
+`scripts/port-dp.py` ports Diamond and Pearl the same way as Platinum: one module at the arena start. The differences:
+
+- **Make build.** The decompilation builds with make under Wine. The port compiles each object with the command make itself would run.
+- **Start menu.** The start menu's text bank gets the Wonder Trade entry, in the cartridge's language.
+- **Text and icon.** Wonder Trade's text bank 624 is appended to the message archive, and its menu icon to `graphic/menu_gra.narc`.
+- **Heaps.** The game keeps its heap count.
+- **Port-only source.** `client/retail/diamond-port.patch` shares one `main.c` variable with the game.
+
+```sh
+ROM_GAME=diamond ./scripts/build-rom.sh --pristine
+WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_GAME=diamond ./scripts/build-rom.sh
+python3 scripts/port-dp.py diamond fr /path/to/your/french-diamond.nds game/roms/diamond-fr.nds
+```
+
+The game is `diamond` or `pearl` (build both workspaces with `ROM_GAME=pearl` for Pearl), and the language is `fr`, `de`, `it` or `es`. The start menu label is the same as Platinum's.
