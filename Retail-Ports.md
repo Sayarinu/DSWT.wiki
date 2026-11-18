@@ -1,4 +1,4 @@
-pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, and French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, are built this way.
+pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, and Korean HeartGold and SoulSilver, are built this way.
 
 ## How a port works
 
@@ -58,7 +58,7 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_GAME=heartgold ./scr
 python3 scripts/port-hgss.py heartgold fr /path/to/your/french-heartgold.nds game/roms/heartgold-fr.nds
 ```
 
-The game is `heartgold` or `soulsilver` (build the workspaces with `ROM_GAME=soulsilver` for SoulSilver), and the language is `fr`, `de`, `it` or `es`. Rebuild the Wonder Trade workspace after changing its text: the port compiles against that build.
+The game is `heartgold` or `soulsilver` (build the workspaces with `ROM_GAME=soulsilver` for SoulSilver), and the language is `fr`, `de`, `it`, `es` or `ko`. Korean renumbers the message banks the code uses, as Japanese and Korean Platinum do. Rebuild the Wonder Trade workspace after changing its text: the port compiles against that build.
 
 ## Menu labels on HeartGold
 
