@@ -1,4 +1,4 @@
-A release is one archive of patches, one per supported cartridge, plus **DSWT Patcher** for Windows, macOS and Linux. Releases never contain ROMs: unchanged parts of the game always come from the player's own copy.
+A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one patch per supported cartridge, so players download one file. Releases never contain ROMs: unchanged parts of the game always come from the player's own copy.
 
 ## Supported cartridges
 
@@ -55,7 +55,7 @@ It checks the input's checksum, the patch, every patch step and the result, then
    python3 tools/patcher-app/release.py draft --version 0.1.0 --archive game/bundles/dswt-0.1.0.zip
    ```
 
-3. Run the **Release patcher** workflow on `main` with that version. It checks the draft, builds DSWT Patcher on each system, makes each one patch a test dump and refuse bad input, then uploads the apps and `SHA256SUMS` and publishes.
+3. Run the **Release patcher** workflow on `main` with that version. It checks the draft, builds DSWT Patcher on each system, makes each one patch a test dump and refuse bad input, then uploads the apps and `SHA256SUMS`, removes the patch archive from the draft (each app carries it) and publishes.
 
 ROMs never leave the maintainer's machine; CI sees only the patches. The apps are unsigned.
 
