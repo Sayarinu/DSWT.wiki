@@ -48,9 +48,13 @@ The matcher has no network endpoint. It locks one pair at a time with a database
 
 At Submit, the validator reports which games can hold the Pokémon: bit 0 Diamond/Pearl, bit 1 Platinum, bit 2 HeartGold/SoulSilver. That set is stored with the offer and never changes. Two offers pair only if each owner's game is in the other offer's set. An offer nobody can take waits without blocking younger offers. Offers stored before this existed are Platinum-only.
 
+Names are screened too. The validator checks the nickname, when the player gave one, and the original trainer's name against the Nintendo Switch word list, the newest games' online rules. Exact species names, official Pokémon terms and a reviewed list of innocent names it catches by accident (such as Lulu or grape) are exempt. Each offer records which screening rule it passed. The matcher pairs only offers that passed the current rule, and the backend screens older offers. An offer whose name fails is never delivered: the owner gets it back, as a return.
+
 ## DS messages
 
 HTTP/1.1 `POST /wt/v1`, `Content-Type: application/octet-stream`, one `Content-Length`, connection close. No redirects, chunking or compression. Headers up to 2 KiB, bodies up to 4 KiB. Connect and TLS within 30 s, an established request within 15 s, with no more than 5 s without progress. Credentials and raw bodies are never logged.
+
+Version `2` is version `1` plus server returns, and new clients send it. A reply repeats its request's version, and a version `1` frame kept in a journal stays valid.
 
 All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes. Fields are serialised one by one, never as a C struct. Unknown versions, operations, results, nonzero reserved fields and inconsistent lengths are refused. A reply's opcode and request ID must match the request before it can affect a save.
 
@@ -59,7 +63,7 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 | Offset | Bytes | Field |
 |---:|---:|---|
 | 0 | 4 | ASCII `WTDS` |
-| 4 | 1 | Version `1` |
+| 4 | 1 | Version `1` or `2` |
 | 5 | 1 | Operation |
 | 6 | 2 | Body length |
 | 8 | 16 | Request ID: the operation ID, or the enrollment ID |
@@ -108,6 +112,7 @@ Every asset has a random server ID and exactly one owner. A payload digest ident
 | Submit → queued | The server validates, then stores the offer, result and event together. A definite rejection lets the game restore the Pokémon: into its own slot if the save is unchanged since the escrow, otherwise into the first free party or PC slot, recorded first like a return. With no room it waits in the journal. |
 | Queued → matched | Two distinct owners are locked in a fixed order; ownership swaps and both receipts are created together. |
 | Queued → returned | Cancel races under the same locks. A committed match wins; otherwise the owner gets a return receipt. |
+| Queued → returned by the server | An offer whose name screening failed goes back inside the owner's next version `2` request, under the same locks and recovery rule as a Cancel. Its `CANCELLED` event has no operation, because the owner used no counter. A version `1` client never gets one: its offer just waits unmatched until it cancels. |
 | Collect | A read-only replay of the same receipt and payload. Full storage leaves it pending. |
 | Collect → applied | Check the receipt and digest, and that this game can hold the Pokémon (species, form, item, ball); if not, nothing is recorded. Save the incoming bytes and slot images in both journals, import once into a free slot with normal trade effects (none for a return), save both retail copies, then record the applied receipt. |
 | Applied → acknowledged | Send the saved acknowledgement. If the game applied the delivery at startup, it prepares the acknowledgement on the next visit, since it needs a fresh request ID. |
