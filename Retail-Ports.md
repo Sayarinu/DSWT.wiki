@@ -1,4 +1,4 @@
-pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, and French, German, Italian and Spanish HeartGold, are built this way.
+pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, and French, German, Italian and Spanish HeartGold and SoulSilver, are built this way.
 
 ## How a port works
 
@@ -44,7 +44,7 @@ The Platinum start menu fits about 88 pixels of text. The label comes from `Wond
 
 ## HeartGold
 
-`scripts/port-hgss.py` ports HeartGold the same way, with these differences:
+`scripts/port-hgss.py` ports HeartGold and SoulSilver the same way, with these differences:
 
 - **Compressed code.** Retail HeartGold compresses its main program and overlays. The tool expands them, finds the size it needs from the program's module parameters, and writes the patched code back uncompressed.
 - **Two pieces.** Resident code (the redirects' targets, TLS and journal) loads as a module at the arena start. Wonder Trade's own screens go in their own overlay, linked right after overlay 0, as in the US build. A placement check refuses a resident object that lands in the overlay, because that code would run while the overlay isn't loaded.
@@ -58,7 +58,7 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_GAME=heartgold ./scr
 python3 scripts/port-hgss.py heartgold fr /path/to/your/french-heartgold.nds game/roms/heartgold-fr.nds
 ```
 
-The language is `fr`, `de`, `it` or `es`. Rebuild the Wonder Trade workspace after changing its text: the port compiles against that build.
+The game is `heartgold` or `soulsilver` (build the workspaces with `ROM_GAME=soulsilver` for SoulSilver), and the language is `fr`, `de`, `it` or `es`. Rebuild the Wonder Trade workspace after changing its text: the port compiles against that build.
 
 ## Menu labels on HeartGold
 
