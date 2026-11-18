@@ -1,4 +1,4 @@
-pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian and Spanish Platinum are built this way.
+pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum are built this way.
 
 ## How a port works
 
@@ -30,8 +30,14 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_REVISION=1 ./scripts
 python3 scripts/port-platinum.py fr /path/to/your/french-platinum.nds game/roms/france-wt.nds
 ```
 
-The language is `fr`, `de`, `it` or `es`. The dump must match its entry in `patches/compatibility.json`. The connection profile is the one the Wonder Trade workspace was built with. Intermediate files go to `game/retail-port/<language>/`.
+The language is `fr`, `de`, `it`, `es`, `ja` or `ko`. The dump must match its entry in `patches/compatibility.json`. The connection profile is the one the Wonder Trade workspace was built with. Intermediate files go to `game/retail-port/<language>/`.
+
+## Japanese and Korean
+
+Japanese and Korean Platinum leave out some of the text banks the US game has, so later banks have different numbers. The port matches each bank to its US counterpart by the bank's encryption key, which every language keeps, and builds Wonder Trade with those numbers. Korean games also mark their save blocks with their own number, `0x20070903`, which the port uses too.
+
+A few game functions differ from US only in small, checked details, such as a text bank number. `REVIEWED` in `scripts/retail_port/platinum.py` lists each one with exactly how many bytes may differ; any other difference stops the port.
 
 ## Menu labels
 
-The Platinum start menu fits about 88 pixels of text. The label comes from `WonderTrade_Text_MenuLabel` in `client/res/text/wonder_trade.json`: Italian and Spanish use **SCAMBIO PRODIG.** and **INT. PRODIGIOSO**.
+The Platinum start menu fits about 88 pixels of text. The label comes from `WonderTrade_Text_MenuLabel` in `client/res/text/wonder_trade.json`: Italian and Spanish use **SCAMBIO PRODIG.** and **INT. PRODIGIOSO**; Japanese and Korean use **ミラクルこうかん** and **미라클교환**.
