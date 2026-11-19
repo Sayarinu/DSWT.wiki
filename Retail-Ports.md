@@ -1,4 +1,4 @@
-pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, and Korean HeartGold and SoulSilver, are built this way.
+pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, and Korean HeartGold, SoulSilver, Diamond and Pearl, are built this way.
 
 ## How a port works
 
@@ -83,4 +83,19 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_GAME=diamond ./scrip
 python3 scripts/port-dp.py diamond fr /path/to/your/french-diamond.nds game/roms/diamond-fr.nds
 ```
 
-The game is `diamond` or `pearl` (build both workspaces with `ROM_GAME=pearl` for Pearl), and the language is `fr`, `de`, `it` or `es`. The start menu label is the same as Platinum's.
+The game is `diamond` or `pearl` (build both workspaces with `ROM_GAME=pearl` for Pearl), and the language is `fr`, `de`, `it`, `es` or `ko`. The start menu label is the same as Platinum's.
+
+### Korean
+
+Korean Diamond and Pearl were built later than the other languages:
+
+- **Compiler.** The game's own code was compiled with Metrowerks 2.0/sp1p6, which the port uses for Korean. `client/retail/diamond-korean-build.patch` gives the save blocks the Korean number, `0x20070903`.
+- **Libraries.** The cartridge carries the newer Nitro SDK, Wi-Fi and Wi-Fi Connection libraries that Platinum has. The port finds the library functions Wonder Trade calls by Platinum's build of them, so it also needs the pristine US Rev 1 Platinum build.
+- **Text.** The message banks are renumbered, as in Korean Platinum.
+
+```sh
+ROM_REVISION=1 ./scripts/build-rom.sh --pristine
+python3 scripts/port-dp.py diamond ko /path/to/your/korean-diamond.nds game/roms/diamond-ko.nds
+```
+
+`--library` points at a Platinum build somewhere other than `game/pokeplatinum-pristine`.
