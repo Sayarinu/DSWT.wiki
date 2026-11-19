@@ -6,9 +6,9 @@ DSWT is a patch. It changes your own copy of the game; no game files are include
 
   | Game | Version |
   |---|---|
-  | Pokémon Platinum | English (US Rev 0 or Rev 1, or European), French, German, Italian or Spanish |
-  | Pokémon Diamond or Pearl | English (US or European), Rev 5 |
-  | Pokémon HeartGold or SoulSilver | English (US or European) |
+  | Pokémon Platinum | English (US Rev 0 or Rev 1, or European), French, German, Italian, Spanish, Japanese or Korean |
+  | Pokémon Diamond or Pearl | English (US or European), French, German, Italian or Spanish, all Rev 5, or Korean |
+  | Pokémon HeartGold or SoulSilver | English (US or European), French, German, Italian, Spanish, Japanese or Korean |
 
   Trimmed dumps work. Other versions and languages are recognised, but not supported yet.
 - **melonDS 1.1.** Physical DS hardware isn't supported yet.
