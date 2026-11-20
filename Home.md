@@ -7,7 +7,7 @@
 | 1. Patch your game | **[Install](Install)** |
 | 2. Offer and collect Pokémon | **[Trading](Trading)** |
 
-Something wrong? See **[Troubleshooting](Troubleshooting)**.
+Which versions work? See **[Language Support](Language-support)**. Something wrong? See **[Troubleshooting](Troubleshooting)**.
 
 ## For developers
 

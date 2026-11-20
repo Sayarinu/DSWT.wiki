@@ -57,6 +57,8 @@ It checks the input's checksum, the patch, every patch step and the result, then
 
 3. Run the **Release patcher** workflow on `main` with that version. It checks the draft, builds DSWT Patcher on each system, makes each one patch a test dump and refuse bad input, then uploads the apps and `SHA256SUMS`, removes the patch archive from the draft (each app carries it) and publishes.
 
+Release notes are short: which file to download, what is tested, and a link to [Language Support](Language-support). They end with the pull requests merged since the previous release, without ticket IDs. To rewrite a published release's notes in the current format, run `python3 tools/patcher-app/release.py notes --version 0.1.1`.
+
 ROMs never leave the maintainer's machine; CI sees only the patches. The apps are unsigned.
 
 Run DSWT Patcher from source with `python3 tools/patcher-app/dswt_patcher.py --bundle DIR`. It also has a command-line mode (`--input ROM [--output FILE]`, `--self-test`). Its look is drawn from scratch in `menu_style.py`; nothing comes from any game.

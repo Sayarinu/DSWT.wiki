@@ -4,6 +4,7 @@
 1. [Install](Install)
 2. [Trading](Trading)
 3. [Troubleshooting](Troubleshooting)
+4. [Language Support](Language-support)
 
 **Developers**
 - [Build from Source](Build-from-Source)
