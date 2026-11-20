@@ -54,7 +54,7 @@ Names are screened too. The validator checks the nickname, when the player gave 
 
 HTTP/1.1 `POST /wt/v1`, `Content-Type: application/octet-stream`, one `Content-Length`, connection close. No redirects, chunking or compression. Headers up to 2 KiB, bodies up to 4 KiB. Connect and TLS within 30 s, an established request within 15 s, with no more than 5 s without progress. Credentials and raw bodies are never logged.
 
-Version `2` is version `1` plus server returns, and new clients send it. A reply repeats its request's version, and a version `1` frame kept in a journal stays valid.
+Version `2` is version `1` plus server returns. Version `3` adds the refusal reason, and new clients send it. A reply repeats its request's version, and frames from earlier versions kept in a journal stay valid.
 
 All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes. Fields are serialised one by one, never as a C struct. Unknown versions, operations, results, nonzero reserved fields and inconsistent lengths are refused. A reply's opcode and request ID must match the request before it can affect a save.
 
@@ -73,7 +73,20 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 
 ### Response header (44 bytes)
 
-`WTDS`, version, opcode, body length, request ID, then result u16, reserved u16 (zero), the next counter u64 and the durable event high-water mark u64. Only `OK` has a body. Unauthenticated replies show zero counters.
+`WTDS`, version, opcode, body length, request ID, then result u16, refusal u16, the next counter u64 and the durable event high-water mark u64. Only `OK` has a body. Unauthenticated replies show zero counters.
+
+The refusal field says why an offer came back, so the game can tell the player. It is zero unless the reply is version `3` and either an `ILLEGAL_POKEMON` reply to Submit or a successful Collect of an offer the server handed back:
+
+| Value | Reason | Validator codes |
+|---|---|---|
+| 0 | Not given; the game shows its generic message | |
+| 1 | Egg | `EGG_NOT_ALLOWED` |
+| 2 | Holding Mail | `MAIL_NOT_ALLOWED` |
+| 3 | No other game can hold it | `INCOMPATIBLE_FORM`, `INCOMPATIBLE_GAME` |
+| 4 | Not legal | `ILLEGAL_*`, `INVALID_*` |
+| 5 | Name not allowed | `INAPPROPRIATE_NAME` |
+
+When several codes apply, the first row wins. The server stores the reason with the refused Submit, so a retry replays it.
 
 An HTTP 503 is retryable: resend the exact saved bytes after at least a second, with jitter. No error on its own allows restoring or discarding a Pokémon. `ILLEGAL_POKEMON` is a recorded rejection; `CONFLICT` may be an unrecorded ID clash. Before restoring an escrow, the client finds the operation's durable `REJECTED` event by operation ID and offered digest.
 

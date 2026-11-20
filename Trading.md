@@ -18,6 +18,7 @@ Before a match, **Cancel offer** gives your Pokémon back. You can offer one Pok
 - **You can't offer** an Egg, a Pokémon holding mail, one with a ball capsule, your last Pokémon that can battle, or an exact copy of a Pokémon you already have.
 - **Names must be fit to share.** A Pokémon whose nickname or original trainer's name breaks the online name rules of the newest Pokémon games is refused, and you get it back. Species names and the game's own words are always fine.
 - **Illegal Pokémon are refused.** The server checks every offer and gives refused Pokémon back. The check screens offers; it can't promise every Pokémon you receive is legitimate.
+- **The game tells you why** an offer was refused: an Egg, Mail, a Pokémon no other game can hold, a failed legality check or a name. Older patches show one general message.
 
 ## Privacy
 
