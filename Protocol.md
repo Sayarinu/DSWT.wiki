@@ -25,11 +25,13 @@ Enroll's `build` u32 names the save's game: `family << 24 | version << 16 | lang
 
 | Field | Values |
 |---|---|
-| Family / version | 1 DP: Diamond 10, Pearl 11 · 2 Platinum: 12 · 3 HGSS: HeartGold 7, SoulSilver 8 |
+| Family / version | 1 DP: Diamond 10, Pearl 11 · 2 Platinum: 12 · 3 HGSS: HeartGold 7, SoulSilver 8 · 4 Black/White: White 20, Black 21 · 5 Black 2/White 2: White 2 22, Black 2 23 |
 | Language | Japanese 1, English 2, French 3, Italian 4, German 5, Spanish 7, Korean 8 |
 | Revision | 0–255 |
 
 For example, `0x020C0201` is English Platinum Rev 1. Any other code is `INVALID_REQUEST`. The variant is stored with the identity and never changes; enrolling again with another variant is `CONFLICT`. Code `1` and the explicit English Platinum code match each other. Identities enrolled before variants existed are code `1`.
+
+Families 1–3 are Gen IV and families 4–5 are Gen V. The two generations trade in separate pools: a Gen V save's Pokémon is validated as PK5, and its offers only ever pair with other Gen V offers. No Gen V client exists yet.
 
 ## Operations and counters
 
@@ -44,9 +46,9 @@ For example, `0x020C0201` is English Platinum Rev 1. Any other code is `INVALID_
 
 ## Matching
 
-The matcher has no network endpoint. It locks one pair at a time with a database lock shared across replicas, takes the oldest eligible offer and picks a random offer from a different owner.
+The matcher has no network endpoint. A database lock shared across replicas lets one worker choose at a time. Each pair takes the oldest eligible offer and a random offer from a different owner. One worker operation chooses up to eight pairs, each owner once, during the same off-site archive wait, and commits them together; a pair that changed meanwhile, such as by a cancellation, goes back to the queue.
 
-At Submit, the validator reports which games can hold the Pokémon: bit 0 Diamond/Pearl, bit 1 Platinum, bit 2 HeartGold/SoulSilver. That set is stored with the offer and never changes. Two offers pair only if each owner's game is in the other offer's set. An offer nobody can take waits without blocking younger offers. Offers stored before this existed are Platinum-only.
+At Submit, the validator reports which games can hold the Pokémon: bit 0 Diamond/Pearl, bit 1 Platinum, bit 2 HeartGold/SoulSilver, bit 3 Black/White, bit 4 Black 2/White 2. A family's bit is `1 << (family - 1)`. A Gen IV offer only carries bits 0–2 and a Gen V offer only bits 3–4, so the two pools never mix; any other set leaves Submit `UNAVAILABLE`. That set is stored with the offer and never changes. Two offers pair only if each owner's game is in the other offer's set. An offer nobody can take waits without blocking younger offers. Offers stored before this existed are Platinum-only.
 
 Names are screened too. The validator checks the nickname, when the player gave one, and the original trainer's name against the Nintendo Switch word list, the newest games' online rules. Exact species names, official Pokémon terms and a reviewed list of innocent names it catches by accident (such as Lulu or grape) are exempt. Each offer records which screening rule it passed. The matcher pairs only offers that passed the current rule, and the backend screens older offers. An offer whose name fails is never delivered: the owner gets it back, as a return.
 
