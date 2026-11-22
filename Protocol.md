@@ -155,7 +155,7 @@ Exact offsets are in [`protocol/save-layout.json`](https://github.com/Sayarinu/D
 
 **Starting the game:** the game first finishes local steps. An interrupted removal reaches submit-ready, a rejected offer is restored, and a collected delivery is applied. Then normal play resumes while enrolling, submit-ready, queued, received, applied or restoring, since both save copies already exclude the offer or include the delivery. Steps that need the server finish on the next Wonder Trade visit. A save played since then must have save counters no older than the journal's. The game stops at the recovery screen only when a local step fails or recovery is required.
 
-A new journal is only created in blank sectors, all `0x00` or all `0xFF`. Anything unknown is left for inspection.
+A new journal is only created in blank sectors, all `0x00` or all `0xFF`, or over what a cut first journal write left behind: banks with no valid seal whose fixed empty-record bytes are unchanged or erased. These are erased and checked first. Anything unknown is left for inspection.
 
 ## Save layouts
 
@@ -174,7 +174,7 @@ The second half mirrors the first at `+0x40000`, and the journal sectors are unu
 | Failure | Recovery |
 |---|---|
 | Before either escrow bank is written | The Pokémon stays; nothing is sent. |
-| During a journal or bank write | Keep the other valid bank and repair before going on. Both invalid stops trading. |
+| During a journal or bank write | Keep the other valid bank and repair before going on. Both invalid stops trading. If the very first journal write is cut, nothing has been sent or set aside yet, so the game erases it and starts over. |
 | During a retail save before Submit | Startup recognises the before or after state and finishes the removal. Nothing is sent yet. |
 | Submit arrives but the reply is lost | Resend the same saved request; never restore on a timeout. |
 | Illegal Pokémon | The recorded rejection uses its counter; restore the Pokémon once. |
