@@ -85,6 +85,10 @@ python3 scripts/port-dp.py diamond fr /path/to/your/french-diamond.nds game/roms
 
 The game is `diamond` or `pearl` (build both workspaces with `ROM_GAME=pearl` for Pearl), and the language is `fr`, `de`, `it`, `es` or `ko`. The start menu label is the same as Platinum's.
 
+### Japanese
+
+Japanese Diamond (Rev 1) and Pearl (Rev 6) were compiled with Metrowerks 1.2/sp4, which also lays out each file's functions in reverse order. The port builds, once, a copy of the US tree compiled with 1.2 (`client/retail/diamond-japanese-matching.patch`) and maps symbols with it. The start menu is written out from your own dump at port time and Wonder Trade's changes are applied on top (`client/retail/diamond-japanese-start-menu.patch`); no cartridge code is stored in the repository.
+
 ### Korean
 
 Korean Diamond and Pearl were built later than the other languages:
@@ -99,3 +103,11 @@ python3 scripts/port-dp.py diamond ko /path/to/your/korean-diamond.nds game/roms
 ```
 
 `--library` points at a Platinum build somewhere other than `game/pokeplatinum-pristine`.
+
+## Black and White
+
+Black and White are not relinked. aletheia's link output is the game's own symbol map, and `scripts/port-bw.py` adds the Wonder Trade module through a new ARM9 autoload entry at the start of the main arena. ARM9 entries are patched in the cartridge, and overlay entries are written in RAM after the SDK checks each overlay's digest, so every overlay file stays the cartridge's own, including the anti-piracy overlay 230. The port refuses to write a ROM if any check fails: the dump, aletheia's link, the changed sources, the links, free main RAM (at least 16 KiB) or the read-back.
+
+```sh
+DSWT_BW_ROM=/path/to/your/black.nds WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_GAME=black ./scripts/build-rom.sh
+```

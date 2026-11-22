@@ -2,7 +2,7 @@ DSWT is a patch. It changes your own copy of the game; no game files are include
 
 ## What you need
 
-- **A dump of your own cartridge**: the US version of Platinum, Diamond, Pearl, HeartGold or SoulSilver, or a language listed on **[Language Support](Language-support)**.
+- **A dump of your own cartridge**: the US version of Platinum, Diamond, Pearl, HeartGold or SoulSilver, or a language listed on **[Language Support](Language-support)**. Black, White, Black 2 and White 2 (USA/Europe) are supported from the next release after v0.2.0; patched Gen V games run in DS mode only, which is melonDS's default.
 
   Trimmed dumps work. DSWT Patcher tells you if your version isn't supported.
 - **melonDS 1.1.** Physical DS hardware isn't supported yet.

@@ -31,7 +31,7 @@ Enroll's `build` u32 names the save's game: `family << 24 | version << 16 | lang
 
 For example, `0x020C0201` is English Platinum Rev 1. Any other code is `INVALID_REQUEST`. The variant is stored with the identity and never changes; enrolling again with another variant is `CONFLICT`. Code `1` and the explicit English Platinum code match each other. Identities enrolled before variants existed are code `1`.
 
-Families 1–3 are Gen IV and families 4–5 are Gen V. The two generations trade in separate pools: a Gen V save's Pokémon is validated as PK5, and its offers only ever pair with other Gen V offers. No Gen V client exists yet.
+Families 1–3 are Gen IV and families 4–5 are Gen V. The two generations trade in separate pools: a Gen V save's Pokémon is validated as PK5, and its offers only ever pair with other Gen V offers.
 
 ## Operations and counters
 

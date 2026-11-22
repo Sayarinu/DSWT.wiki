@@ -22,9 +22,10 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ./scripts/build-rom.sh
 
 | Setting | Values |
 |---|---|
-| `ROM_GAME` | `platinum` (default), `heartgold`, `soulsilver`, `diamond`, `pearl` |
+| `ROM_GAME` | `platinum` (default), `heartgold`, `soulsilver`, `diamond`, `pearl`, `black2`, `white2`, `black`, `white` |
 | `ROM_REVISION` | Platinum `0`, `1` (default) or `10` (European English, needs `DSWT_EUROPE_ROM` set to your own European dump); HeartGold/SoulSilver `0`; Diamond/Pearl `5` |
 | `ROM_BUILD_JOBS` | Parallel build jobs (default 1) |
+| `DSWT_BW2_ROM` / `DSWT_BW_ROM` | Your own USA/Europe dump of Black 2/White 2 or Black/White; required for those games |
 
 Outputs:
 
@@ -33,8 +34,12 @@ Outputs:
 | Platinum | `game/pokeplatinum/build/pokeplatinum.us.nds` |
 | HeartGold, SoulSilver | `game/pokeheartgold/build/<game>.us/poke<game>.us.nds` |
 | Diamond, Pearl | `game/pokediamond/build/<game>.us/poke<game>.us.nds` |
+| Black 2, White 2 | `game/pokebw2/build/poke<game>_us.nds` |
+| Black, White | `game/aletheia/build/dswt/<game>.nds` |
 
 French, German, Italian and Spanish Platinum aren't built from source: Wonder Trade is added to your own dump instead ([Retail Ports](Retail-Ports)).
+
+Black 2 and White 2 build from pokebw2. Black and White aren't relinked: the first build runs aletheia's pristine build (about 1.5 to 2 hours), then adds Wonder Trade to your dump; later builds take a few minutes ([Retail Ports](Retail-Ports#black-and-white)). Both run CodeWarrior through Wine or wibo, which needs an x86-64 Linux host; Docker on Apple Silicon can't run them. Patched Gen V games keep the cartridge's DSi signatures unchanged, so they run in DS mode only.
 
 HeartGold and SoulSilver builds leave the game code uncompressed, so their patches carry only new code ([Patches and Releases](Patches-and-Releases)).
 

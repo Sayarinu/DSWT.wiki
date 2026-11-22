@@ -19,12 +19,20 @@ DSWT is tested on melonDS 1.1. The US versions are the main release. Other langu
 | German | Port | Port (Rev 5) | Port |
 | Italian | Port | Port (Rev 5) | Port |
 | Spanish | Port | Port (Rev 5) | Port |
-| Japanese | Port | In progress | Port |
+| Japanese | Port | Port (Diamond Rev 1, Pearl Rev 6) | Port |
 | Korean | Port | Port | Port |
 
-Every game trades with every other, and a Pokémon only goes to a game that can hold it. DSWT Patcher recognises your cartridge and tells you if it isn't supported. The exact versions are listed in [`patches/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/patches/compatibility.json).
+### Gen V
+
+| Language | Black and White | Black 2 and White 2 |
+|---|---|---|
+| English (USA/Europe) | Port | **Main** (built from [pokebw2](https://github.com/fuddlesworth/pokebw2)) |
+
+Black and White are built by adding Wonder Trade to your own dump, using [aletheia](https://github.com/Project-Holon/aletheia)'s link as the game's map. Patched Gen V games run in DS mode only, and Gen V games trade only with each other.
+
+Every Gen IV game trades with every other, and a Pokémon only goes to a game that can hold it. DSWT Patcher recognises your cartridge and tells you if it isn't supported. The exact versions are listed in [`patches/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/patches/compatibility.json).
 
 ## Not supported yet
 
 - Physical DS, DSi and 3DS hardware.
-- Black, White, Black 2 and White 2.
+- Black, White, Black 2 and White 2 in languages other than English.

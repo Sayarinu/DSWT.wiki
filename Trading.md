@@ -1,4 +1,4 @@
-Open the menu and choose **Wonder Trade**. In HeartGold and SoulSilver it's on the touch-screen menu.
+Open the menu and choose **Wonder Trade**. In HeartGold and SoulSilver it's on the touch-screen menu. In Black, White, Black 2 and White 2 it's on the second page of the X menu: press Left or Right past the edge of the grid, press L or R, or tap the page number. Gen V games trade only with each other.
 
 A brand-new save may ask you to keep playing for a moment first. The game gathers randomness from your play to secure your connection.
 
