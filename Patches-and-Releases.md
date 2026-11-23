@@ -22,7 +22,9 @@ python3 tools/bps-patch/patcher.py create --version 0.1.0 \
 python3 tools/bps-patch/patcher.py package game/bundles/0.1.0 --output game/bundles/dswt-0.1.0.zip
 ```
 
-Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` before the next build overwrites it. French, German, Italian and Spanish Platinum targets come from `scripts/port-platinum.py`, run after the production build ([Retail Ports](Retail-Ports)).
+Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` before the next build overwrites it.
+
+`create` patches several cartridges at once, largest first, and prints a line to stderr as each one finishes. Flips needs about 2.8 GB of Docker memory for a 128 MiB cartridge and 5 GB or more for Black, White, Black 2 and White 2, so Docker's memory limit sets how many runs overlap. With Docker Desktop's default of about 8 GB, all supported cartridges take about 20 minutes. Raising the limit in Docker Desktop's Resources settings lets more runs overlap. `--jobs N` caps how many cartridges are in progress at once, and `--jobs 1` patches them one at a time. The bundle is the same either way. French, German, Italian and Spanish Platinum targets come from `scripts/port-platinum.py`, run after the production build ([Retail Ports](Retail-Ports)).
 
 Every patch applies to the player's ROM followed by its unpacked game code. HeartGold and SoulSilver compress their code, so this lets their patches copy unchanged code from the player's own ROM; Platinum, Diamond and Pearl have nothing to unpack. Generic BPS patchers can't build that input, which is why only DSWT Patcher is supported.
 
