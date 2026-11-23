@@ -9,6 +9,7 @@ Every step of a trade is saved, so an interrupted trade picks up where it left o
 | "Trade recovery required" at startup | The game found a step it can't finish safely by itself. Choose **Connect and retry**. |
 | "The save file is corrupted. The previous save file will be loaded." | The game's normal message after a save was cut off. Continue; Wonder Trade checks your trade on its own. |
 | "Your result is kept pending. Make space…" | Your party and PC are full. Make space, then collect again. |
+| Support code -41 | This save is an older copy of one that has traded since, for example a restored backup or savestate. It can't use Wonder Trade again. Choose **Exit** or press B to keep playing, or go back to your newest save. |
 | Error -52000 on melonDS | Quit melonDS completely and open it again. |
 | Any other error | Note the support code and [open an issue](https://github.com/Sayarinu/DSWT/issues). |
 
