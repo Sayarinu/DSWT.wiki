@@ -4,16 +4,15 @@ The DS Companion lets you Wonder Trade on a real console. It's a separate app th
 
 | Game | Companion |
 |---|---|
-| Platinum | Supported |
-| Diamond, Pearl, HeartGold, SoulSilver | Coming later; listed as **Not supported** for now |
-| Black, White, Black 2, White 2 | Coming later |
+| Diamond, Pearl, Platinum, HeartGold, SoulSilver | Supported |
+| Black, White, Black 2, White 2 | Supported |
 
-A Platinum save on the companion trades with players of every Gen IV game, including those on the patched game in melonDS.
+One `dswt-companion.nds` handles all of them. A Gen IV save on the companion trades with players of every Gen IV game, and a Gen V save with players of every Gen V game, including those on the patched game in melonDS.
 
 ## What you need
 
 - **A DSi or 3DS with [TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu)**, able to start the companion in **DSi mode**. A DS Lite or original DS can't join WPA2 networks.
-- **Your own Platinum ROM, next to its save.** The companion reads names, moves and other game data from your ROM; nothing from the game is built in. The ROM must have the save's exact name: `Platinum.sav` needs `Platinum.nds`.
+- **Your own ROM of the game, next to its save.** The companion reads names, moves and other game data from your ROM; nothing from the game is built in. The ROM must have the save's exact name: `Platinum.sav` needs `Platinum.nds`.
 - **A Wi-Fi network** using WPA2 (AES), WEP or no password.
 - **Space on the SD card** for backups: half a megabyte per save.
 
@@ -35,7 +34,9 @@ The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved netwo
 2. Confirm the game and language, for example **Platinum, English. Correct?**
 3. The companion connects, prepares the save for Wonder Trade, registers it with the server and backs it up. Then the Wonder Trade menu opens.
 
-**"Load this save in the game and save once first"** means the file has never been saved by the game. Open it in Platinum, save once, then try again.
+**"Load this save in the game and save once first"** means the file has never been saved by the game. Open it in the game, save once, then try again.
+
+**"This save holds a downloaded musical. Trading would erase it."** appears only in Black, White, Black 2 and White 2. Wonder Trade keeps its record where the game stores a downloaded Pokémon Musical, so the companion leaves this save unchanged and won't trade from it. (The patched game erases the musical instead.)
 
 **"A little more play is needed to prepare Wonder Trade"** can appear the first time. The companion gathers randomness from your input to secure your connection. Press buttons and drag the stylus around the touch screen for about 15 seconds, then try again.
 
@@ -65,7 +66,7 @@ Good to know:
 Trading works the same as in the patched game ([Trading](Trading)):
 
 - **Wonder Trade** offers a party Pokémon. It leaves your party and waits on the server.
-- **Collect result** checks for a match. If one came in, you see a card with what you received, who sent it and **Trade completed!** It goes to the end of your party, or the first free PC slot if your party is full. Trade evolutions happen when you collect.
+- **Collect result** checks for a match. If one came in, you see a card with what you received, who sent it and **Trade completed!** It goes to the end of your party, or the first free PC slot if your party is full. Trade evolutions happen when you collect, and the Pokémon is registered in your Pokédex as caught, as in a normal trade (both species after a trade evolution). The patched Black, White, Black 2 and White 2 games do the same from their next release.
 - **Cancel offer** gives your Pokémon back if nobody has matched yet.
 - Greyed-out Pokémon can't be offered: an Egg, one holding Mail, one with a Ball Capsule, your last Pokémon that can battle, or an identical copy. Press A on one to see why.
 - **"This game cannot hold the Pokémon you received"** means the Pokémon you were sent can't exist in your game. Your save isn't changed and the trade stays waiting on the server.
@@ -82,14 +83,14 @@ If it can't make the backup, for example because the SD card is full, it changes
 
 ## Moving a save between the companion and the patched game
 
-The companion changes a save exactly as the patched game does, so you can move a Platinum save between the two at any time, even with an offer waiting:
+The companion changes a save exactly as the patched game does, so you can move a save between the two at any time, even with an offer waiting:
 
 - **From the companion to melonDS:** copy the `.sav` to your computer and give it the patched ROM's name. Open Wonder Trade in the patched game to continue.
-- **From melonDS to the companion:** copy the `.sav` to the SD card and put your ROM beside it with the same name. The companion reads game data from any copy of your Platinum ROM, patched or not.
+- **From melonDS to the companion:** copy the `.sav` to the SD card and put your ROM beside it with the same name. The companion reads game data from any copy of your ROM, patched or not.
 
 Always move the newest copy and stop using the old one. Two copies of the same save that both trade can't both continue: the one that trades second gets its Pokémon back, and an older copy stops trading for good.
 
-You can also play the save in the unmodified game between visits to the companion. The companion catches up with whatever you did when you open the save again.
+You can also play the save in the unmodified game between visits to the companion. The companion catches up with whatever you did when you open the save again. In Black, White, Black 2 and White 2 that includes a Pokémon you received and then moved to the Battle Box.
 
 ## If the power goes off
 
@@ -129,6 +130,7 @@ Other codes are shared with the patched game: -15 and -30 to -34 are a problem w
 |---|---|
 | **"No saves found."** | Check your saves are in one of the folders under [Install](#install) and are 512 KiB. |
 | **"ROM not found"** or **"Matching ROM not found"** | Put the ROM beside the save with the same name, `X.nds` for `X.sav`. |
+| **"This save holds a downloaded musical."** | Black, White, Black 2 and White 2 only: the companion won't trade from this save, so it isn't changed. See [First run](#first-run). |
 | **"This save can't be used here."** | The file isn't a save the companion can read. `sd:/_nds/dswt/companion-log.txt` says why. |
 | **WPA2 networks are greyed out** | Start the companion in DSi mode (TWiLight Menu++ → **Y** → **Run in: DSi mode**). |
 | **"This network uses WPA (TKIP)"** | Set the router to WPA2 (AES), or use a phone hotspot. |

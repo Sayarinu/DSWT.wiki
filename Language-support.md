@@ -1,4 +1,4 @@
-DSWT is tested on melonDS 1.1. The US versions are the main release. Other languages are ports of the same code, and each one has completed real trades in the emulator. The patched games aren't tested on physical hardware; on a DSi or 3DS, Platinum saves trade through the **[DS Companion](DS-Companion)**.
+DSWT is tested on melonDS 1.1. The US versions are the main release. Other languages are ports of the same code, and each one has completed real trades in the emulator. The patched games aren't tested on physical hardware; on a DSi or 3DS, saves from every supported game trade through the **[DS Companion](DS-Companion)**.
 
 ## Status
 
