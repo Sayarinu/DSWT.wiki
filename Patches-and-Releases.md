@@ -10,7 +10,7 @@ A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one
 
 ## Make a patch bundle
 
-Generation needs Python 3.12+ and Docker, and a clean, committed tree. On Apple Silicon, turn off Docker Desktop's Rosetta emulation first ([Docker on Apple Silicon](Build-from-Source#docker-on-apple-silicon)).
+Generation needs Python 3.12+ and Docker, and a clean, committed tree. On Apple Silicon, Diamond, Pearl, Black 2 and White 2 need an x86-64 Linux host ([Docker on Apple Silicon](Build-from-Source#docker-on-apple-silicon)).
 
 ```sh
 python3 tools/bps-patch/patcher.py prepare   # build the pinned Flips tool once

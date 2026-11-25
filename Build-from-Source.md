@@ -45,7 +45,7 @@ Black 2 and White 2 build from pokebw2. Black and White aren't relinked: the fir
 
 The game builds run in x86-64 (`linux/amd64`) containers.
 
-- **Turn off Rosetta.** In Docker Desktop, open **Settings → General** and clear **Use Rosetta for x86_64/amd64 emulation on Apple Silicon**, then restart Docker. Diamond, Pearl, Black, White, Black 2 and White 2 fail under Rosetta, because wibo and ntrcomp don't run under it.
+- **Diamond, Pearl, Black 2 and White 2 don't build in Docker on Apple Silicon.** Their Nintendo tools run through wibo and Wine (ntrcomp), which fail in x86-64 containers there, whether Docker Desktop emulates with Rosetta or QEMU. Build those games on an x86-64 Linux host. Platinum, HeartGold, SoulSilver, Black and White build in Docker either way.
 - **If a build hangs pulling or building an image**, Docker's credential helper may be stuck. Point Docker at a configuration without one:
 
   ```sh
