@@ -5,6 +5,7 @@
 2. [Trading](Trading)
 3. [Troubleshooting](Troubleshooting)
 4. [Language Support](Language-support)
+5. [DS Companion](DS-Companion)
 
 **Developers**
 - [Build from Source](Build-from-Source)

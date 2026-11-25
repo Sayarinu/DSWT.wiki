@@ -22,6 +22,34 @@ python3 tools/local-stack/stack.py --workspace game/local-e2e down
 
 Build the game with that profile ([Build from Source](Build-from-Source)). In melonDS the game reaches your machine at `10.64.0.1`.
 
+## Test on a DSi or 3DS
+
+The [DS Companion](DS-Companion) runs on a real console, which reaches your machine over your home network instead.
+
+1. Start the stack on your computer's private LAN address, for example `192.168.1.20`:
+
+   ```sh
+   python3 tools/local-stack/stack.py --workspace game/local-e2e up --listen 192.168.1.20
+   ```
+
+   Only private addresses (`10.x`, `172.16-31.x`, `192.168.x`) or `127.0.0.1` are accepted: the stack uses test keys and must never face the internet. Your firewall must let the console reach that address on the stack's port (8443 by default).
+2. Write a profile with that address. `--listen` must match the one the stack is running on, and `--output` must be a new file:
+
+   ```sh
+   python3 tools/local-stack/stack.py --workspace game/local-e2e console-profile \
+     --listen 192.168.1.20 --output game/local-e2e/console.json
+   ```
+
+3. Build the companion with it ([Build from Source](Build-from-Source#build-the-ds-companion)):
+
+   ```sh
+   CONNECTION_PROFILE=game/local-e2e/console.json ./scripts/build-companion.sh
+   ```
+
+4. Copy `game/companion/dswt-companion.nds` to the SD card and start it in DSi mode. Use a copy of a save: the companion edits saves in place.
+
+`up` without `--listen` goes back to `127.0.0.1`; a companion built for the LAN address can't reach it then. The companion logs to `sd:/_nds/dswt/companion-log.txt`.
+
 ## Test saves
 
 Give each test client its own copy of a save with a fresh Wonder Trade journal:

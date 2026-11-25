@@ -39,9 +39,43 @@ Outputs:
 
 French, German, Italian and Spanish Platinum aren't built from source: Wonder Trade is added to your own dump instead ([Retail Ports](Retail-Ports)).
 
-Black 2 and White 2 build from pokebw2. Black and White aren't relinked: the first build runs aletheia's pristine build (about 1.5 to 2 hours), then adds Wonder Trade to your dump; later builds take a few minutes ([Retail Ports](Retail-Ports#black-and-white)). Both run CodeWarrior through Wine or wibo, which needs an x86-64 Linux host; Docker on Apple Silicon can't run them. Patched Gen V games keep the cartridge's DSi signatures unchanged, so they run in DS mode only.
+Black 2 and White 2 build from pokebw2. Black and White aren't relinked: the first build runs aletheia's pristine build (about 1.5 to 2 hours), then adds Wonder Trade to your dump; later builds take a few minutes ([Retail Ports](Retail-Ports#black-and-white)). Both run CodeWarrior through Wine or wibo in an x86-64 Linux container. On Apple Silicon, see [Docker on Apple Silicon](#docker-on-apple-silicon). Patched Gen V games keep the cartridge's DSi signatures unchanged, so they run in DS mode only.
+
+### Docker on Apple Silicon
+
+The game builds run in x86-64 (`linux/amd64`) containers.
+
+- **Turn off Rosetta.** In Docker Desktop, open **Settings → General** and clear **Use Rosetta for x86_64/amd64 emulation on Apple Silicon**, then restart Docker. Diamond, Pearl, Black, White, Black 2 and White 2 fail under Rosetta, because wibo and ntrcomp don't run under it.
+- **If a build hangs pulling or building an image**, Docker's credential helper may be stuck. Point Docker at a configuration without one:
+
+  ```sh
+  mkdir -p game/docker-config && echo '{}' > game/docker-config/config.json
+  DOCKER_CONFIG="$PWD/game/docker-config" ./scripts/build-rom.sh
+  ```
+
+  Any `config.json` without a `credsStore` entry works; `game/` keeps it out of git.
 
 HeartGold and SoulSilver builds leave the game code uncompressed, so their patches carry only new code ([Patches and Releases](Patches-and-Releases)).
+
+## Build the DS Companion
+
+The [DS Companion](DS-Companion) is a separate DSi app in `companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
+
+```sh
+CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build-companion.sh
+```
+
+The ROM is `game/companion/dswt-companion.nds`. `COMPANION_BUILD_JOBS` sets the parallel jobs (default: every core). Without `CONNECTION_PROFILE` it uses `companion/connection-profile.json`, a placeholder that names no real server: the build works, but it can't trade. To test on a console against your own machine, use a console profile ([Local Testing](Local-Testing#test-on-a-dsi-or-3ds)).
+
+The companion's host tests run without a console:
+
+```sh
+cmake -S companion/tests -B game/companion-tests
+cmake --build game/companion-tests --parallel 2
+ctest --test-dir game/companion-tests --output-on-failure
+```
+
+A shipped companion carries the notices in [`NOTICE`](https://github.com/Sayarinu/DSWT/blob/main/NOTICE): put `NOTICE`, `LICENSE`, `licensing/mbedtls.txt` and the `licensing/ds-companion-*.txt` files in the same zip, and link the exact BlocksDS `sys/crts` source it was built with.
 
 ## Check the original build
 

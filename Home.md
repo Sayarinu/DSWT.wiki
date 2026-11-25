@@ -7,14 +7,14 @@
 | 1. Patch your game | **[Install](Install)** |
 | 2. Offer and collect Pokémon | **[Trading](Trading)** |
 
-Which versions work? See **[Language Support](Language-support)**. Something wrong? See **[Troubleshooting](Troubleshooting)**.
+Playing on a DSi or 3DS? See **[DS Companion](DS-Companion)**. Which versions work? See **[Language Support](Language-support)**. Something wrong? See **[Troubleshooting](Troubleshooting)**.
 
 ## For developers
 
 | Page | For |
 |---|---|
-| **[Build from Source](Build-from-Source)** | Building the patched game yourself |
-| **[Local Testing](Local-Testing)** | Running the server and emulators on your own machine |
+| **[Build from Source](Build-from-Source)** | Building the patched game or the DS Companion yourself |
+| **[Local Testing](Local-Testing)** | Running the server, emulators and a test console on your own machine |
 | **[Durable Emulator](Durable-Emulator)** | The crash-safe melonDS build used for testing |
 | **[Patches and Releases](Patches-and-Releases)** | How patches are made, checked and published |
 | **[Deployment](Deployment)** | Running the server, backups and monitoring |

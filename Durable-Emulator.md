@@ -38,6 +38,6 @@ Each save has a private `.dswt` recovery folder and lock beside it. Keep them to
 ## Limits
 
 - These are process and system-call tests. They don't simulate pulling the power on a real machine.
-- Physical DS support is still to come.
+- They cover melonDS only. On a DSi or 3DS, the [DS Companion](DS-Companion) trades from a save on the SD card.
 
 The emulator patch is GPL. Keep [`emulator/NOTICE`](https://github.com/Sayarinu/DSWT/blob/main/emulator/NOTICE) and the matching source with any binary you share.

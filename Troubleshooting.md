@@ -13,6 +13,8 @@ Every step of a trade is saved, so an interrupted trade picks up where it left o
 | Error -52000 on melonDS | Quit melonDS completely and open it again. |
 | Any other error | Note the support code and [open an issue](https://github.com/Sayarinu/DSWT/issues). |
 
+Using the DS Companion on a DSi or 3DS? Its Wi-Fi, backup and support codes are on the **[DS Companion](DS-Companion#troubleshooting)** page.
+
 ## Keep your save safe
 
 - **Don't** restore an old save, load a savestate or copy a save to get around an error. The server tracks each save's progress, so an older copy stops at verification and can lose its pending trade.

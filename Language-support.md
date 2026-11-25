@@ -1,4 +1,4 @@
-DSWT is tested on melonDS 1.1. The US versions are the main release. Other languages are ports of the same code, and each one has completed real trades in the emulator. Physical DS hardware isn't tested yet.
+DSWT is tested on melonDS 1.1. The US versions are the main release. Other languages are ports of the same code, and each one has completed real trades in the emulator. The patched games aren't tested on physical hardware; on a DSi or 3DS, Platinum saves trade through the **[DS Companion](DS-Companion)**.
 
 ## Status
 
@@ -34,5 +34,5 @@ Every Gen IV game trades with every other, and a Pokémon only goes to a game th
 
 ## Not supported yet
 
-- Physical DS, DSi and 3DS hardware.
+- Patched games on physical DS, DSi and 3DS hardware. Use the [DS Companion](DS-Companion) on a DSi or 3DS.
 - Black, White, Black 2 and White 2 in languages other than English.
