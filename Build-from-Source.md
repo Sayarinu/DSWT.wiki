@@ -6,9 +6,9 @@ DSWT doesn't contain the games. Each build prepares a local workspace from the p
 
 | Game | Upstream | Workspace |
 |---|---|---|
-| Platinum | pokeplatinum (`client/upstream.json`) | `game/pokeplatinum/` |
-| HeartGold, SoulSilver | pokeheartgold (`client/upstream-pokeheartgold.json`) | `game/pokeheartgold/` |
-| Diamond, Pearl | pokediamond (`client/upstream-pokediamond.json`) | `game/pokediamond/` |
+| Platinum | pokeplatinum (`client/games/upstream.json`) | `game/pokeplatinum/` |
+| HeartGold, SoulSilver | pokeheartgold (`client/games/upstream-pokeheartgold.json`) | `game/pokeheartgold/` |
+| Diamond, Pearl | pokediamond (`client/games/upstream-pokediamond.json`) | `game/pokediamond/` |
 
 Preparing never overwrites your own edits in a workspace. If you changed a generated file, move the workspace aside first.
 
@@ -93,18 +93,18 @@ HeartGold and SoulSilver builds leave the game code uncompressed, so their patch
 
 ## Build the DS Companion
 
-The [DS Companion](DS-Companion) is a separate DSi app in `companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
+The [DS Companion](DS-Companion) is a separate DSi app in `client/companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
 
 ```sh
 CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build-companion.sh
 ```
 
-The ROM is `game/companion/dswt-companion.nds`. `COMPANION_BUILD_JOBS` sets the parallel jobs (default: every core). Without `CONNECTION_PROFILE` it uses `companion/connection-profile.json`, a placeholder that names no real server: the build works, but it can't trade. To test on a console against your own machine, use a console profile ([Local Testing](Local-Testing#test-on-a-dsi-or-3ds)).
+The ROM is `game/companion/dswt-companion.nds`. `COMPANION_BUILD_JOBS` sets the parallel jobs (default: every core). Without `CONNECTION_PROFILE` it uses `client/companion/connection-profile.json`, a placeholder that names no real server: the build works, but it can't trade. To test on a console against your own machine, use a console profile ([Local Testing](Local-Testing#test-on-a-dsi-or-3ds)).
 
 The companion's host tests run without a console:
 
 ```sh
-cmake -S companion/tests -B game/companion-tests
+cmake -S client/companion/tests -B game/companion-tests
 cmake --build game/companion-tests --parallel 2
 ctest --test-dir game/companion-tests --output-on-failure
 ```
@@ -130,7 +130,7 @@ It names the game and the planned patch for a verified dump, and explains anythi
 
 ## Updating an upstream
 
-Record the new revision in `client/UPSTREAM.md` and the matching `client/upstream*.json`, keep upstream notices, and rebuild with `--pristine` to prove the checksums still match.
+Record the new revision in `client/games/UPSTREAM.md` and the matching `client/games/upstream*.json`, keep upstream notices, and rebuild with `--pristine` to prove the checksums still match.
 
 ## Checks
 

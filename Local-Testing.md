@@ -79,10 +79,10 @@ Reports stay private under the workspace. These are local measurements: they say
 
 ```sh
 tls_source="$(python3 scripts/prepare-tls.py)"
-cmake -S client/tests -B game/tls-tests -DMBEDTLS_SOURCE="$tls_source"
+cmake -S client/core/tests -B game/tls-tests -DMBEDTLS_SOURCE="$tls_source"
 cmake --build game/tls-tests --parallel 2
 ctest --test-dir game/tls-tests --output-on-failure
-python3 client/tests/test_tls.py game/tls-tests/tls_probe
+python3 client/core/tests/test_tls.py game/tls-tests/tls_probe
 ```
 
 These cover the trade engine, journal, recovery gate, wire format, TLS and Pokémon data handling. On a host with a debugger attached, set `ASAN_OPTIONS=detect_leaks=0`.
