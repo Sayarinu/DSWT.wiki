@@ -16,7 +16,7 @@ python3 tools/local-stack/stack.py --workspace game/local-e2e down
 - `up` builds and starts the gateway, backend, legality validator and database, then checks a real trade route. Only `127.0.0.1:8443` is reachable, and only from this machine.
 - `down` keeps the database and keys. There's no reset: keep the workspace with any saves enrolled against it.
 - `control/matcher-hold` pauses new matches for tests.
-- `init --port N` runs a second stack side by side. Use the default 8443 for the emulator harness below, which reaches the server inside its container.
+- `init --port N` runs a second stack side by side.
 - `init --observability 13000 24224` adds local Prometheus, Loki, Alertmanager and Grafana. Check them with `tools/local-stack/observability.py --workspace … verify`.
 - Pick a local Docker context explicitly if you have several, e.g. `DOCKER_CONTEXT=default`.
 
@@ -59,20 +59,6 @@ python3 scripts/provision-save.py /path/to/original.sav game/device-test/a.sav -
 ```
 
 It only accepts a save whose Wonder Trade area is blank, and never overwrites a file. `tools/local-stack/save_variant.py` makes variants with Eggs, held items, HP or moves edited.
-
-## Emulator test harness
-
-`tools/local-stack/emulator.py` runs the [durable emulator](Durable-Emulator) in a container that shares the local server's network. Build `dswt-emulator-builder` first.
-
-| Command | What it does |
-|---|---|
-| `create --save … --rom … --target …` | Make a named profile from a blank-journal save and a built ROM, for any supported game |
-| `start` | Run it. `--fault-phase N --fault-at K` arms a crash at a chosen save write |
-| `events '[…]'` | Press keys, tap the touch screen, take screenshots |
-| `kill`, `kill-at-fault`, `quit` | Stop it hard, at the armed crash, or normally |
-| `snapshot NAME`, `fork`, `inspect` | Keep checked save evidence, copy a profile to test copied saves, read its journal |
-
-Run it on Btrfs, ext4 or XFS; a memory-backed `/tmp` isn't supported.
 
 ## Automated suites
 

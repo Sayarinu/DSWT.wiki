@@ -15,7 +15,6 @@ Playing on a DSi or 3DS? See **[DS Companion](DS-Companion)**. Which versions wo
 |---|---|
 | **[Build from Source](Build-from-Source)** | Building the patched game or the DS Companion yourself |
 | **[Local Testing](Local-Testing)** | Running the server, emulators and a test console on your own machine |
-| **[Durable Emulator](Durable-Emulator)** | The crash-safe melonDS build used for testing |
 | **[Patches and Releases](Patches-and-Releases)** | How patches are made, checked and published |
 | **[Deployment](Deployment)** | Running the server, backups and monitoring |
 | **[Protocol](Protocol)** | How the game and server talk, and how trades stay safe |

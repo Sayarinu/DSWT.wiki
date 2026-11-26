@@ -18,6 +18,6 @@ Using the DS Companion on a DSi or 3DS? Its Wi-Fi, backup and support codes are 
 ## Keep your save safe
 
 - **Don't** restore an old save, load a savestate or copy a save to get around an error. The server tracks each save's progress, so an older copy stops at verification and can lose its pending trade.
-- **Let the game finish saving** and close melonDS normally. On a normal emulator, a crash before the save reaches your disk can put your save behind the server, which can lose or duplicate a Pokémon. The [Durable Emulator](Durable-Emulator) build protects against this.
+- **Let the game finish saving** and close melonDS normally. On a normal emulator, a crash before the save reaches your disk can put your save behind the server, which can lose or duplicate a Pokémon.
 - **Backups made before your first Wonder Trade** join as a different player.
 - Patching only changes the ROM. Keep your save, and any recovery files beside it, together.
