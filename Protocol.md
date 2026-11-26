@@ -147,7 +147,7 @@ Each game reserves two unused 64 KiB flash sectors, at `0x30000` and `0x70000`, 
 - **Pending request:** the exact request bytes, saved before the first send and kept unchanged until their outcome is proven.
 - SHA-256 over bytes 0–4059, then ASCII `CMIT`, written last.
 
-Exact offsets are in [`protocol/save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/protocol/save-layout.json).
+Exact offsets are in [`client/core/save-layouts/save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout.json).
 
 **Phases:** EMPTY 0, ENROLLING 1, IDLE 2, ESCROW 3, SUBMIT_READY 4, QUEUED 5, RECEIVED 6, APPLYING 7, APPLIED 8, RESTORING 9, RECOVERY_REQUIRED 10.
 
@@ -163,9 +163,9 @@ Each layout file lists the verified cartridges and the pinned upstream it was ta
 
 | Games | File | Retail blocks per half |
 |---|---|---|
-| Platinum (US Rev 0/1, Europe) | [`save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/protocol/save-layout.json) | General `0x0–0xCF2C`, boxes to `0x1F110`, 20-byte footers |
-| HeartGold, SoulSilver (US) | [`save-layout-hgss.json`](https://github.com/Sayarinu/DSWT/blob/main/protocol/save-layout-hgss.json) | General `0x0–0xF628`, boxes `0xF700–0x21A10`, 16-byte footers |
-| Diamond, Pearl (US Rev 5) | [`save-layout-dp.json`](https://github.com/Sayarinu/DSWT/blob/main/protocol/save-layout-dp.json) | General `0x0–0xC100`, boxes to `0x1E2E0`, 20-byte footers |
+| Platinum (US Rev 0/1, Europe) | [`save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout.json) | General `0x0–0xCF2C`, boxes to `0x1F110`, 20-byte footers |
+| HeartGold, SoulSilver (US) | [`save-layout-hgss.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout-hgss.json) | General `0x0–0xF628`, boxes `0xF700–0x21A10`, 16-byte footers |
+| Diamond, Pearl (US Rev 5) | [`save-layout-dp.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout-dp.json) | General `0x0–0xC100`, boxes to `0x1E2E0`, 20-byte footers |
 
 The second half mirrors the first at `+0x40000`, and the journal sectors are unused in every game. HeartGold and SoulSilver only save changed PC boxes, so the game marks every box changed before its two saves, and digests treat the box-changed flags as zero. Deleting the save erases the journals too, so it's gated like the other games' delete paths.
 
