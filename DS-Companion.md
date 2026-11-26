@@ -101,9 +101,9 @@ Some cases the companion can't sort out by itself, all only after a cut and then
 - If the power went off while a Pokémon was being put into your save (one you collected, or an offer coming back) and you then saved in the unmodified game, the companion never adds it again, just like the patched game. It can't tell whether it never arrived or you released it, traded it away or moved it, and it will never give you the same Pokémon twice. If it did arrive, the companion finds it wherever it is now (party, PC, or the Battle Box in Black, White, Black 2 and White 2), even if it has levelled up or evolved. If the power went off before it reached your save, that Pokémon is lost.
 - If that Pokémon is in the Day Care, at the GTS, on a Pokéwalker walk, in the Dream World or fused with the DNA Splicers, the companion changes nothing and waits until you take it back out in the unmodified game.
 - If two Pokémon in your save share the same ID (some special Pokémon, such as N's Pokémon in Black 2 and White 2, all do), the companion won't guess which one is new. It changes nothing and the trade stays pending; ask in an [issue](https://github.com/Sayarinu/DSWT/issues).
-- If you'd just offered a Pokémon and then trained it in the unmodified game (it levelled up or learned a move), the companion can't prove it's the same Pokémon. It changes nothing and the trade stays pending.
+- If you'd just offered a Pokémon and the companion was interrupted before sending it, and you then trained it, moved it, released it or traded it away in the unmodified game, the companion checks the save's history. When that shows the Pokémon never left your save for the offer, the companion cancels the unsent offer on the server and leaves the Pokémon wherever you put it. When it can't show that, it changes nothing and the trade stays pending.
 
-Open the save in the companion or the patched game first after a cut, and all of these are avoided.
+If the companion was interrupted while making an offer, open the save in the **companion** again before the patched game: the patched game shows its recovery screen and changes nothing until the companion has finished. Otherwise, open the save in the companion or the patched game first after a cut, and all of these are avoided.
 
 ## Support codes
 
