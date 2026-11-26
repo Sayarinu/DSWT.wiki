@@ -96,12 +96,14 @@ You can also play the save in the unmodified game between visits to the companio
 
 Every step of a trade is saved, so a cut during a trade recovers the next time you open the save in the companion or the patched game. Still, wait for **"Saving and contacting the Wonder Trade server... Do not turn off the power."** to finish before you switch off.
 
-Two cases the companion can't sort out by itself, both only after a cut and then playing the save in the **unmodified** game before the companion finishes:
+Some cases the companion can't sort out by itself, all only after a cut and then playing the save in the **unmodified** game before the companion finishes:
 
-- If you'd just collected a Pokémon, then released it or traded it away in the unmodified game, the companion can't tell it ever arrived and gives it to you again.
+- If the power went off while a Pokémon was being put into your save (one you collected, or an offer coming back) and you then saved in the unmodified game, the companion never adds it again, just like the patched game. It can't tell whether it never arrived or you released it, traded it away or moved it, and it will never give you the same Pokémon twice. If it did arrive, the companion finds it wherever it is now (party, PC, or the Battle Box in Black, White, Black 2 and White 2), even if it has levelled up or evolved. If the power went off before it reached your save, that Pokémon is lost.
+- If that Pokémon is in the Day Care, at the GTS, on a Pokéwalker walk, in the Dream World or fused with the DNA Splicers, the companion changes nothing and waits until you take it back out in the unmodified game.
+- If two Pokémon in your save share the same ID (some special Pokémon, such as N's Pokémon in Black 2 and White 2, all do), the companion won't guess which one is new. It changes nothing and the trade stays pending; ask in an [issue](https://github.com/Sayarinu/DSWT/issues).
 - If you'd just offered a Pokémon and then trained it in the unmodified game (it levelled up or learned a move), the companion can't prove it's the same Pokémon. It changes nothing and the trade stays pending.
 
-Open the save in the companion or the patched game first after a cut, and both are avoided.
+Open the save in the companion or the patched game first after a cut, and all of these are avoided.
 
 ## Support codes
 
