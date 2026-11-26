@@ -109,7 +109,7 @@ cmake --build game/companion-tests --parallel 2
 ctest --test-dir game/companion-tests --output-on-failure
 ```
 
-A shipped companion carries the notices in [`NOTICE`](https://github.com/Sayarinu/DSWT/blob/main/NOTICE): put `NOTICE`, `LICENSE`, `licensing/mbedtls.txt` and the `licensing/ds-companion-*.txt` files in the same zip, and link the exact BlocksDS `sys/crts` source it was built with.
+Use `scripts/build/package-companion.py` to package the homebrew. It includes the project license, the license texts under `LICENSES/` and the applicable component notices under `licensing/`. The release notice must identify where recipients can obtain the exact BlocksDS `sys/crts` sources used in the build. See [NOTICE](https://github.com/Sayarinu/DSWT/blob/main/NOTICE).
 
 ## Check the original build
 
