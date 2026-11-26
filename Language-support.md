@@ -30,7 +30,7 @@ DSWT is tested on melonDS 1.1. The US versions are the main release. Other langu
 
 Black and White are built by adding Wonder Trade to your own dump, using [aletheia](https://github.com/Project-Holon/aletheia)'s link as the game's map. Patched Gen V games run in DS mode only, and Gen V games trade only with each other.
 
-Every Gen IV game trades with every other, and a Pokémon only goes to a game that can hold it. DSWT Patcher recognises your cartridge and tells you if it isn't supported. The exact versions are listed in [`patches/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/patches/compatibility.json).
+Every Gen IV game trades with every other, and a Pokémon only goes to a game that can hold it. DSWT Patcher recognises your cartridge and tells you if it isn't supported. The exact versions are listed in [`client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/client/games/compatibility.json).
 
 ## Not supported yet
 

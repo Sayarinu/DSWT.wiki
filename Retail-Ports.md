@@ -30,7 +30,7 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ROM_REVISION=1 ./scripts
 python3 scripts/port-platinum.py fr /path/to/your/french-platinum.nds game/roms/france-wt.nds
 ```
 
-The language is `fr`, `de`, `it`, `es`, `ja` or `ko`. The dump must match its entry in `patches/compatibility.json`. The connection profile is the one the Wonder Trade workspace was built with. Intermediate files go to `game/retail-port/<language>/`.
+The language is `fr`, `de`, `it`, `es`, `ja` or `ko`. The dump must match its entry in `client/games/compatibility.json`. The connection profile is the one the Wonder Trade workspace was built with. Intermediate files go to `game/retail-port/<language>/`.
 
 ## Japanese and Korean
 
