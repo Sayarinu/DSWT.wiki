@@ -17,7 +17,7 @@ Preparing never overwrites your own edits in a workspace. If you changed a gener
 The game needs a connection profile: the server's hostname, address, port and key pins. Use the one from your [local stack](Local-Testing) or your [server](Deployment).
 
 ```sh
-WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ./scripts/build-rom.sh
+WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-rom.sh
 ```
 
 | Setting | Values |
@@ -63,11 +63,11 @@ From the checkout root, use your local/test connection profile and your own cart
 
 ```sh
 ROM_BUILD_HOST=macos ROM_GAME=diamond ROM_BUILD_JOBS=8 \
-  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build-rom.sh
+  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build/build-rom.sh
 
 ROM_BUILD_HOST=macos ROM_GAME=black2 ROM_BUILD_JOBS=8 \
   DSWT_BW2_ROM=/path/to/black2-us.nds \
-  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build-rom.sh
+  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build/build-rom.sh
 ```
 
 Use `pearl` or `white2` for the other versions. `--pristine` works with the same mode, builds in a separate workspace and checks the original checksums; it does not need a connection profile. Output paths are the same as in the table above. Modified Black 2/White 2 ROMs run in DS mode only.
@@ -84,7 +84,7 @@ cp -R ~/.docker/contexts game/docker-config/
 printf '%s\n' '{"currentContext":"desktop-linux"}' > game/docker-config/config.json
 ln -s /Applications/Docker.app/Contents/Resources/cli-plugins game/docker-config/cli-plugins
 DOCKER_CONFIG="$PWD/game/docker-config" ROM_BUILD_HOST=macos ROM_GAME=diamond \
-  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build-rom.sh
+  WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json scripts/build/build-rom.sh
 ```
 
 Use a fresh configuration directory for those setup commands. Docker Desktop must be running; `game/` keeps this configuration out of git.
@@ -96,7 +96,7 @@ HeartGold and SoulSilver builds leave the game code uncompressed, so their patch
 The [DS Companion](DS-Companion) is a separate DSi app in `client/companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
 
 ```sh
-CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build-companion.sh
+CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-companion.sh
 ```
 
 The ROM is `game/companion/dswt-companion.nds`. `COMPANION_BUILD_JOBS` sets the parallel jobs (default: every core). Without `CONNECTION_PROFILE` it uses `client/companion/connection-profile.json`, a placeholder that names no real server: the build works, but it can't trade. To test on a console against your own machine, use a console profile ([Local Testing](Local-Testing#test-on-a-dsi-or-3ds)).
@@ -116,14 +116,14 @@ A shipped companion carries the notices in [`NOTICE`](https://github.com/Sayarin
 `--pristine` builds the unmodified game in a separate workspace and checks it matches the retail cartridge byte for byte:
 
 ```sh
-ROM_REVISION=0 ./scripts/build-rom.sh --pristine
-ROM_GAME=heartgold ./scripts/build-rom.sh --pristine
+ROM_REVISION=0 ./scripts/build/build-rom.sh --pristine
+ROM_GAME=heartgold ./scripts/build/build-rom.sh --pristine
 ```
 
 ## Identify a dump
 
 ```sh
-python3 scripts/identify-rom.py /path/to/rom.nds
+python3 scripts/port/identify-rom.py /path/to/rom.nds
 ```
 
 It names the game and the planned patch for a verified dump, and explains anything else. It never changes the file.

@@ -43,7 +43,7 @@ The [DS Companion](DS-Companion) runs on a real console, which reaches your mach
 3. Build the companion with it ([Build from Source](Build-from-Source#build-the-ds-companion)):
 
    ```sh
-   CONNECTION_PROFILE=game/local-e2e/console.json ./scripts/build-companion.sh
+   CONNECTION_PROFILE=game/local-e2e/console.json ./scripts/build/build-companion.sh
    ```
 
 4. Copy `game/companion/dswt-companion.nds` to the SD card and start it in DSi mode. Use a copy of a save: the companion edits saves in place.
@@ -55,7 +55,7 @@ The [DS Companion](DS-Companion) runs on a real console, which reaches your mach
 Give each test client its own copy of a save with a fresh Wonder Trade journal:
 
 ```sh
-python3 scripts/provision-save.py /path/to/original.sav game/device-test/a.sav --target us-rev1
+python3 scripts/prepare/provision-save.py /path/to/original.sav game/device-test/a.sav --target us-rev1
 ```
 
 It only accepts a save whose Wonder Trade area is blank, and never overwrites a file. `tools/local-stack/save_variant.py` makes variants with Eggs, held items, HP or moves edited.
@@ -78,7 +78,7 @@ Reports stay private under the workspace. These are local measurements: they say
 ## Client tests
 
 ```sh
-tls_source="$(python3 scripts/prepare-tls.py)"
+tls_source="$(python3 scripts/prepare/prepare-tls.py)"
 cmake -S client/core/tests -B game/tls-tests -DMBEDTLS_SOURCE="$tls_source"
 cmake --build game/tls-tests --parallel 2
 ctest --test-dir game/tls-tests --output-on-failure

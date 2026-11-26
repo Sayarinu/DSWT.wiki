@@ -6,7 +6,7 @@ A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one
 
 - Each dump must be decrypted and full size (64 MiB for Diamond and Pearl, 128 MiB for the others). A trimmed dump is accepted if padding it with `0xFF` gives a listed checksum.
 - A new cartridge needs its own verified dump, its own target and its own tests before it's supported.
-- `python3 scripts/identify-rom.py ROM` checks a dump without changing it.
+- `python3 scripts/port/identify-rom.py ROM` checks a dump without changing it.
 
 ## Make a patch bundle
 
@@ -14,8 +14,8 @@ Generation needs Python 3.12+ and Docker, and a clean, committed tree. On Apple 
 
 ```sh
 python3 tools/bps-patch/patcher.py prepare   # build the pinned Flips tool once
-ROM_REVISION=1 ./scripts/build-rom.sh --pristine
-WONDER_TRADE_PROFILE=game/dswt-production/tls/connection.json ROM_REVISION=1 ./scripts/build-rom.sh
+ROM_REVISION=1 ./scripts/build/build-rom.sh --pristine
+WONDER_TRADE_PROFILE=game/dswt-production/tls/connection.json ROM_REVISION=1 ./scripts/build/build-rom.sh
 python3 tools/bps-patch/patcher.py create --version 0.1.0 \
   --profile game/dswt-production/tls/connection.json --output game/bundles/0.1.0 \
   --pair game/roms/us-rev1.nds game/roms/us-rev1-wt.nds
@@ -24,7 +24,7 @@ python3 tools/bps-patch/patcher.py package game/bundles/0.1.0 --output game/bund
 
 Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` before the next build overwrites it.
 
-`create` patches several cartridges at once, largest first, and prints a line to stderr as each one finishes. Flips needs about 2.8 GB of Docker memory for a 128 MiB cartridge and 5 GB or more for Black, White, Black 2 and White 2, so Docker's memory limit sets how many runs overlap. With Docker Desktop's default of about 8 GB, all supported cartridges take about 20 minutes. Raising the limit in Docker Desktop's Resources settings lets more runs overlap. `--jobs N` caps how many cartridges are in progress at once, and `--jobs 1` patches them one at a time. The bundle is the same either way. French, German, Italian and Spanish Platinum targets come from `scripts/port-platinum.py`, run after the production build ([Retail Ports](Retail-Ports)).
+`create` patches several cartridges at once, largest first, and prints a line to stderr as each one finishes. Flips needs about 2.8 GB of Docker memory for a 128 MiB cartridge and 5 GB or more for Black, White, Black 2 and White 2, so Docker's memory limit sets how many runs overlap. With Docker Desktop's default of about 8 GB, all supported cartridges take about 20 minutes. Raising the limit in Docker Desktop's Resources settings lets more runs overlap. `--jobs N` caps how many cartridges are in progress at once, and `--jobs 1` patches them one at a time. The bundle is the same either way. French, German, Italian and Spanish Platinum targets come from `scripts/port/port-platinum.py`, run after the production build ([Retail Ports](Retail-Ports)).
 
 Every patch applies to the player's ROM followed by its unpacked game code. HeartGold and SoulSilver compress their code, so this lets their patches copy unchanged code from the player's own ROM; Platinum, Diamond and Pearl have nothing to unpack. Generic BPS patchers can't build that input, which is why only DSWT Patcher is supported.
 
