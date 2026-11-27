@@ -1,4 +1,4 @@
-The DS Companion lets you Wonder Trade on a real console. It's a separate app that runs on a DSi or 3DS through TWiLight Menu++, connects over normal WPA2 Wi-Fi and trades from a save file on your SD card. It works with saves from the [patched game](Install) and with saves from the unmodified game.
+The DS Companion lets you Wonder Trade on a real console. It's a separate app that runs on a DSi or 3DS through TWiLight Menu++, connects over normal WPA2 Wi-Fi and trades from a save on your SD card or a supported cartridge in the game card slot. It works with saves from the [patched game](Install) and with saves from the unmodified game.
 
 ## Which games
 
@@ -7,24 +7,28 @@ The DS Companion lets you Wonder Trade on a real console. It's a separate app th
 | Diamond, Pearl, Platinum, HeartGold, SoulSilver | Supported |
 | Black, White, Black 2, White 2 | Supported |
 
-One `dswt-companion.nds` handles all of them. A Gen IV save on the companion trades with players of every Gen IV game, and a Gen V save with players of every Gen V game, including those on the patched game in melonDS.
+One `dswt.nds` handles all of them. A Gen IV save on the companion trades with players of every Gen IV game, and a Gen V save with players of every Gen V game, including those on the patched game in melonDS.
 
 ## What you need
 
 - **A DSi or 3DS with [TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu)**, able to start the companion in **DSi mode**. A DS Lite or original DS can't join WPA2 networks.
-- **Your own ROM of the game, next to its save.** The companion reads names, moves and other game data from your ROM; nothing from the game is built in. The ROM must have the save's exact name: `Platinum.sav` needs `Platinum.nds`.
+- **For an SD save, your own ROM of the game.** The companion reads names, moves and other game data from your ROM; nothing from the game is built in. The ROM must have the save's exact name: `Platinum.sav` needs `Platinum.nds`.
 - **A Wi-Fi network** using WPA2 (AES), WEP or no password.
 - **Space on the SD card** for backups: half a megabyte per save.
 
 ## Install
 
-1. Get `dswt-companion.nds`. It isn't in a release yet; until it is, [build it yourself](Build-from-Source#build-the-ds-companion).
-2. Copy it anywhere TWiLight Menu++ lists it, for example `sd:/homebrew/`.
-3. In TWiLight Menu++, select it, press **Y** for its settings and set **Run in** to **DSi mode**.
-4. Put your saves where the companion looks for them. It lists `.sav` files of exactly 512 KiB:
+1. On the [releases page](https://github.com/Sayarinu/DSWT/releases), download the companion HTML installer. Open it in your browser, choose **Download SD card kit**, and extract its folders to the root of your SD card. The browser generates your first-time setup seeds locally.
+2. For an existing installation, replace `sd:/roms/nds/dswt.nds` with the release's **dswt.nds** download.
+3. In TWiLight Menu++, select DSWT, press **Y** and set **Run in** to **DSi mode**.
+4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. Cartridge trading and party sprites were tested with Pokémon White on a DSi. A cartridge that DSWT can only preview will show its party in read-only mode.
+5. For games on SD, DSWT follows TWiLight Menu++’s save location and active save slot, including numbered slots. Supported saves are 512 KiB. Common locations include:
+
    - `sd:/roms/nds/saves/X.sav` with the ROM at `sd:/roms/nds/X.nds` (TWiLight Menu++'s default);
    - `X.sav` beside `X.nds` in `sd:/roms/nds/`, or in a folder one level down such as `sd:/roms/nds/pokemon/` (and that folder's `saves/`);
    - `sd:/_nds/dswt/X.sav` with `sd:/_nds/dswt/X.nds`.
+
+After an interrupted cartridge write, reopen DSWT with the same cartridge and SD card so it can finish recovery. Once DSWT says it is safe to leave, the pending trade travels with the cartridge.
 
 The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved network and your backups.
 
@@ -38,7 +42,7 @@ The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved netwo
 
 **"This save holds a downloaded musical. Trading would erase it."** appears only in Black, White, Black 2 and White 2. Wonder Trade keeps its record where the game stores a downloaded Pokémon Musical, so the companion leaves this save unchanged and won't trade from it. (The patched game erases the musical instead.)
 
-**"A little more play is needed to prepare Wonder Trade"** can appear the first time. The companion gathers randomness from your input to secure your connection. Press buttons and drag the stylus around the touch screen for about 15 seconds, then try again.
+**"A little more play is needed to prepare Wonder Trade"** can appear the first time. The SD kit supplies fresh randomness for setup. If you installed only the ROM and see this message, you can use the HTML installer to generate your kit, or follow the input prompt on the console.
 
 ## Wi-Fi
 

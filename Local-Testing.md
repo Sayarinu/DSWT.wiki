@@ -46,7 +46,7 @@ The [DS Companion](DS-Companion) runs on a real console, which reaches your mach
    CONNECTION_PROFILE=game/local-e2e/console.json ./scripts/build/build-companion.sh
    ```
 
-4. Copy `game/companion/dswt-companion.nds` to the SD card and start it in DSi mode. Use a copy of a save: the companion edits saves in place.
+4. Copy `game/companion/dswt.nds` to the SD card and start it in DSi mode. Use a copy of a save: the companion edits saves in place.
 
 `up` without `--listen` goes back to `127.0.0.1`; a companion built for the LAN address can't reach it then. The companion logs to `sd:/_nds/dswt/companion-log.txt`.
 

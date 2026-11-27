@@ -99,7 +99,7 @@ The [DS Companion](DS-Companion) is a separate DSi app in `client/companion/`, b
 CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-companion.sh
 ```
 
-The ROM is `game/companion/dswt-companion.nds`. `COMPANION_BUILD_JOBS` sets the parallel jobs (default: every core). Without `CONNECTION_PROFILE` it uses `client/companion/connection-profile.json`, a placeholder that names no real server: the build works, but it can't trade. To test on a console against your own machine, use a console profile ([Local Testing](Local-Testing#test-on-a-dsi-or-3ds)).
+The ROM is `game/companion/dswt.nds`. The default connection profile points to the production server. For a local server, supply `CONNECTION_PROFILE` as described in [Local Testing](Local-Testing#test-on-a-dsi-or-3ds). Set `CP_CARD_SAVE_WRITES=1` to build the cartridge-trading variant used in the release. Local builds default to read-only cartridge access. `COMPANION_BUILD_JOBS` sets the number of parallel build jobs.
 
 The companion's host tests run without a console:
 
