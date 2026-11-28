@@ -18,10 +18,10 @@ One `dswt.nds` handles all of them. A Gen IV save on the companion trades with p
 
 ## Install
 
-1. On the [releases page](https://github.com/Sayarinu/DSWT/releases), download the companion HTML installer. Open it in your browser, choose **Download SD card kit**, and extract its folders to the root of your SD card. The browser generates your first-time setup seeds locally.
-2. For an existing installation, replace `sd:/roms/nds/dswt.nds` with the release's **dswt.nds** download.
+1. Download **[dswt.nds](https://github.com/Sayarinu/DSWT/releases/latest/download/dswt.nds)** and copy it to `sd:/roms/nds/dswt.nds`. To update, replace the existing file there.
+2. Insert your game card before opening DSWT if you want to trade from the cartridge.
 3. In TWiLight Menu++, select DSWT, press **Y** and set **Run in** to **DSi mode**.
-4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. Cartridge trading and party sprites were tested with Pokémon White on a DSi. A cartridge that DSWT can only preview will show its party in read-only mode.
+4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. Cartridge trades have been tested with White and Platinum on a DSi and SoulSilver on a 3DS. A cartridge that DSWT can only preview will show its party in read-only mode.
 5. For games on SD, DSWT follows TWiLight Menu++’s save location and active save slot, including numbered slots. Supported saves are 512 KiB. Common locations include:
 
    - `sd:/roms/nds/saves/X.sav` with the ROM at `sd:/roms/nds/X.nds` (TWiLight Menu++'s default);
@@ -34,15 +34,16 @@ The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved netwo
 
 ## First run
 
-1. **Choose a save.** Each save shows its game. **ROM not found** means `X.nds` isn't beside `X.sav`. **Not supported** means a game the companion can't trade from yet.
-2. Confirm the game and language, for example **Platinum, English. Correct?**
-3. The companion connects, prepares the save for Wonder Trade, registers it with the server and backs it up. Then the Wonder Trade menu opens.
+1. Pick your language. DSWT remembers it the next time you open the app.
+2. Choose **Select Game**, highlight the cartridge or save on the upper screen and press **A**.
+3. Follow the on-screen setup prompt. DSWT registers the save, makes a backup and opens Wonder Trade.
+4. Press **Y** on a party member to see its summary. Use **L** and **R** to switch between stats, IVs, EVs and moves. A message appears when a match is ready to collect.
 
 **"Load this save in the game and save once first"** means the file has never been saved by the game. Open it in the game, save once, then try again.
 
 **"This save holds a downloaded musical. Trading would erase it."** appears only in Black, White, Black 2 and White 2. Wonder Trade keeps its record where the game stores a downloaded Pokémon Musical, so the companion leaves this save unchanged and won't trade from it. (The patched game erases the musical instead.)
 
-**"A little more play is needed to prepare Wonder Trade"** can appear the first time. The SD kit supplies fresh randomness for setup. If you installed only the ROM and see this message, you can use the HTML installer to generate your kit, or follow the input prompt on the console.
+If first-time setup asks you to draw loops on the touch screen, follow the prompt. DSWT uses that input to generate a private seed on your console. Existing installations can keep their private seed file.
 
 ## Wi-Fi
 
