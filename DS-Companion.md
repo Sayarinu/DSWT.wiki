@@ -21,14 +21,12 @@ One `dswt.nds` handles all of them. A Gen IV save on the companion trades with p
 1. Download **[dswt.nds](https://github.com/Sayarinu/DSWT/releases/latest/download/dswt.nds)** and copy it to `sd:/roms/nds/dswt.nds`. To update, replace the existing file there.
 2. Insert your game card before opening DSWT if you want to trade from the cartridge.
 3. In TWiLight Menu++, select DSWT, press **Y** and set **Run in** to **DSi mode**.
-4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. Cartridge trades have been tested with White and Platinum on a DSi and SoulSilver on a 3DS. A cartridge that DSWT can only preview will show its party in read-only mode.
+4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. See [Trading from a game card](#trading-from-a-game-card).
 5. For games on SD, DSWT follows TWiLight Menu++’s save location and active save slot, including numbered slots. Supported saves are 512 KiB. Common locations include:
 
    - `sd:/roms/nds/saves/X.sav` with the ROM at `sd:/roms/nds/X.nds` (TWiLight Menu++'s default);
    - `X.sav` beside `X.nds` in `sd:/roms/nds/`, or in a folder one level down such as `sd:/roms/nds/pokemon/` (and that folder's `saves/`);
    - `sd:/_nds/dswt/X.sav` with `sd:/_nds/dswt/X.nds`.
-
-After an interrupted cartridge write, reopen DSWT with the same cartridge and SD card so it can finish recovery. Once DSWT says it is safe to leave, the pending trade travels with the cartridge.
 
 The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved network and your backups.
 
@@ -77,6 +75,28 @@ Trading works the same as in the patched game ([Trading](Trading)):
 - **"This game cannot hold the Pokémon you received"** means the Pokémon you were sent can't exist in your game. Your save isn't changed and the trade stays waiting on the server.
 
 One offer at a time per save. You can turn the console off with an offer waiting and collect later.
+
+## Trading from a game card
+
+DSWT can trade straight from the Pokémon game in the console's game card slot. You don't need a ROM or a save on the SD card for this, only the SD card that holds DSWT.
+
+1. Back up the cartridge's save with a tool such as GodMode9i or Checkpoint.
+2. Insert the cartridge, then open DSWT from TWiLight Menu++ in DSi mode.
+3. Choose **Select Game**, pick **Game Card** and press **A**.
+
+Trades work as in [Trading](#trading). When DSWT writes to the cartridge, it changes only the parts of the save that differ and reads each one back to check it. Afterwards the cartridge plays normally in the game.
+
+Cartridge trades have been tested with Platinum and White on a DSi and SoulSilver on a 3DS.
+
+**If the power goes off or the cartridge comes out while DSWT is writing:** put the same cartridge back, with the same SD card, and open DSWT again. It keeps a record of the write in `sd:/_nds/dswt/cards/` and finishes it. Until it has finished, it shows **"Could not verify the Game Card. Retry with the same card and SD used for its last trade."** Once DSWT says it is safe to leave, the pending trade travels with the cartridge.
+
+**If you swap cartridges while DSWT is open,** it won't use the new card for the save you had selected. It shows **"Could not read the Game Card. Reinsert it and try again."** To trade from the new card, close DSWT and open it again with that card inserted.
+
+### Known limits
+
+- **Supported cartridges:** Diamond, Pearl, Platinum, HeartGold and SoulSilver in every language, and English Black, White, Black 2 and White 2. Other Gen V cartridges, and revisions DSWT doesn't recognise, show a read-only preview. Dump their save to the SD card and trade from the file instead.
+- **Read-only preview:** if DSWT can't open a cartridge for trading, it shows the party as **"(read only)"** and changes nothing. This happens when the cartridge was inserted after DSWT started, when DSWT doesn't recognise it, or when its save chip isn't a type DSWT can write. Insert the cartridge before opening DSWT. `sd:/_nds/dswt/companion-log.txt` says which applies.
+- **Keep the same SD card** for a cartridge between trades. Its recovery record lives on that card.
 
 ## Backups
 
@@ -143,6 +163,9 @@ Other codes are shared with the patched game: -15 and -30 to -34 are a problem w
 | **"This network uses WPA (TKIP)"** | Set the router to WPA2 (AES), or use a phone hotspot. |
 | **Connecting takes a long time** | The console's saved connections can take up to 90 seconds. Join your network once in **Wi-Fi settings**; next time it's tried first. |
 | **"Trade recovery required"** | Choose **Connect and retry**. |
+| **"Could not read the Game Card."** | Reinsert the cartridge firmly and try again. If you swapped cartridges, close DSWT and open it again with the new one inserted. |
+| **"Could not verify the Game Card."** | A write to this cartridge didn't finish. Reinsert the same cartridge with the SD card used for its last trade and try again. See [Trading from a game card](#trading-from-a-game-card). |
+| **The cartridge's party says "(read only)"** | Close DSWT, insert the cartridge, then open DSWT again. See [Known limits](#known-limits). |
 | Anything else | Note the support code and [open an issue](https://github.com/Sayarinu/DSWT/issues). Attach `sd:/_nds/dswt/companion-log.txt`: it never holds your password, network name or save credentials. |
 
 The patched game's [Troubleshooting](Troubleshooting) page applies too: don't restore old copies of a save to get around an error.
