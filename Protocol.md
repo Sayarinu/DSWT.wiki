@@ -50,13 +50,20 @@ The matcher has no network endpoint. A database lock shared across replicas lets
 
 At Submit, the validator reports which games can hold the Pokémon: bit 0 Diamond/Pearl, bit 1 Platinum, bit 2 HeartGold/SoulSilver, bit 3 Black/White, bit 4 Black 2/White 2. A family's bit is `1 << (family - 1)`. A Gen IV offer only carries bits 0–2 and a Gen V offer only bits 3–4, so the two pools never mix; any other set leaves Submit `UNAVAILABLE`. That set is stored with the offer and never changes. Two offers pair only if each owner's game is in the other offer's set. An offer nobody can take waits without blocking younger offers. Offers stored before this existed are Platinum-only.
 
+Each offer records whether its owner allows custom Pokémon and whether
+the validator required that permission. Matching requires permission in both
+directions for custom deliveries, as well as destination compatibility.
+Pre-existing offers and legacy Submit requests are strict. A queued offer's
+preference is immutable and checked when reconstructing matches from the audit
+journal.
+
 Names are screened too. The validator checks the nickname, when the player gave one, and the original trainer's name against the Nintendo Switch word list, the newest games' online rules. Exact species names, official Pokémon terms and a reviewed list of innocent names it catches by accident (such as Lulu or grape) are exempt. Each offer records which screening rule it passed. The matcher pairs only offers that passed the current rule, and the backend screens older offers. An offer whose name fails is never delivered: the owner gets it back, as a return.
 
 ## DS messages
 
-HTTP/1.1 `POST /wt/v1`, `Content-Type: application/octet-stream`, one `Content-Length`, connection close. No redirects, chunking or compression. Headers up to 2 KiB, bodies up to 4 KiB. Connect and TLS within 30 s, an established request within 15 s, with no more than 5 s without progress. Credentials and raw bodies are never logged.
+HTTP/1.1 `POST /wt/v1`, `Content-Type: application/octet-stream`, one `Content-Length`. Successful replies advertise connection reuse with `X-DSWT-Visit: 1`. Patched games can request `Connection: keep-alive` for the remaining requests in a trade action. `Connection: close` works for every request. No redirects, chunking or compression. Headers up to 2 KiB, bodies up to 4 KiB. Connect and TLS within 30 s, an established request within 15 s, with no more than 5 s without progress. Credentials and raw bodies are never logged.
 
-Version `2` is version `1` plus server returns. Version `3` adds the refusal reason, and new clients send it. A reply repeats its request's version, and frames from earlier versions kept in a journal stay valid.
+Version `2` is version `1` plus server returns. Version `3` adds the refusal reason. Version `4` is available for Submit and carries the offer's consent instead of the digest. Strict clients can continue sending version `3`. A reply repeats its request's version, and frames from earlier versions kept in a journal stay valid.
 
 All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes. Fields are serialised one by one, never as a C struct. Unknown versions, operations, results, nonzero reserved fields and inconsistent lengths are refused. A reply's opcode and request ID must match the request before it can affect a save.
 
@@ -65,7 +72,7 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 | Offset | Bytes | Field |
 |---:|---:|---|
 | 0 | 4 | ASCII `WTDS` |
-| 4 | 1 | Version `1` or `2` |
+| 4 | 1 | Version `1` through `4` (version `4` is Submit only) |
 | 5 | 1 | Operation |
 | 6 | 2 | Body length |
 | 8 | 16 | Request ID: the operation ID, or the enrollment ID |
@@ -77,7 +84,7 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 
 `WTDS`, version, opcode, body length, request ID, then result u16, refusal u16, the next counter u64 and the durable event high-water mark u64. Only `OK` has a body. Unauthenticated replies show zero counters.
 
-The refusal field says why an offer came back, so the game can tell the player. It is zero unless the reply is version `3` and either an `ILLEGAL_POKEMON` reply to Submit or a successful Collect of an offer the server handed back:
+The refusal field says why an offer came back, so the game can tell the player. It is zero unless the reply is version `3` or later and either an `ILLEGAL_POKEMON` reply to Submit or a successful Collect of an offer the server handed back:
 
 | Value | Reason | Validator codes |
 |---|---|---|
@@ -97,12 +104,17 @@ An HTTP 503 is retryable: resend the exact saved bytes after at least a second, 
 | Op | Request body | Reply body |
 |---|---|---|
 | 1 Enroll | Build u32, hint length u8, 0–64 hint bytes | Save ID (16) |
-| 2 Submit | Escrow generation u64, canonical PK4 (136), its digest (32) | Event u64, snapshot (138) |
+| 2 Submit | Escrow generation u64, canonical PK4 or PK5 (136), then its digest (32) in versions 1–3 or consent u8 (0 or 1) in version 4 | Event u64, snapshot (138) |
 | 3 Status | Trade ID (16); zero means the current trade | Snapshot (138), all zero if none |
 | 4 Cancel | Trade ID (16) | Event u64, snapshot (138) |
-| 5 Collect | Trade ID (16) | Snapshot (138), incoming PK4 (136) |
+| 5 Collect | Trade ID (16) | Snapshot (138), incoming PK4 or PK5 (136) |
 | 6 Acknowledge | Trade ID, receipt ID, delivered digest, applied digest, journal generation u64 | Event u64, snapshot (138) |
 | 7 Reconcile | After-event u64, limit u8 (1–8) | Count u8, has-more u8, page end u64, events |
+
+For a version 4 Submit, the gateway computes SHA-256 over the 136 canonical
+bytes. The backend binds an opted-in Submit to its consent value in the
+mutation hash and retains the strict hash for older replays. The client retains
+its exact saved request until it has the durable outcome.
 
 **Snapshot (138 bytes):** trade ID, state u8, delivery kind u8, offered asset ID, offered digest, received asset ID, received digest, receipt ID, last event u64. Delivery kind is NONE 0 before a receipt, then MATCH 1 or RETURN 2, fixed from then on. A return's received fields equal its offered fields.
 
@@ -138,7 +150,7 @@ A submitted Pokémon is never restored on a timeout or `NOT_FOUND` alone. Only a
 
 Each game reserves two unused 64 KiB flash sectors, at `0x30000` and `0x70000`, as mirrored journal banks. Each starts with one 4096-byte record:
 
-- **Header:** `DSWJ`, version u16 `1`, phase u16, record size u32 `4096`, reserved u32, generation u64, 8 reserved bytes.
+- **Header:** `DSWJ`, version u16 `1` or `2`, phase u16, record size u32 `4096`, reserved u32, generation u64, 8 reserved bytes.
 - **Identity:** save ID, credential, enrollment ID.
 - **Progress:** next counter, event cursor, last applied receipt, last finished operation and its counter.
 - **Transaction:** operation ID and counter, trade and receipt IDs, source and destination slots, delivery kind, save counters, and digests of the save before and after and of the original, incoming and applied Pokémon.
@@ -148,6 +160,10 @@ Each game reserves two unused 64 KiB flash sectors, at `0x30000` and `0x70000`, 
 - SHA-256 over bytes 0–4059, then ASCII `CMIT`, written last.
 
 Exact offsets are in [`client/core/save-layouts/save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout.json).
+
+Version 2 stores a confirmed custom preference in byte 152 (1 off, 2 on).
+In version 1 the byte is reserved and the preference is unset. The Companion
+stores its setting on the SD card and attaches it when it creates a new Submit.
 
 **Phases:** EMPTY 0, ENROLLING 1, IDLE 2, ESCROW 3, SUBMIT_READY 4, QUEUED 5, RECEIVED 6, APPLYING 7, APPLIED 8, RESTORING 9, RECOVERY_REQUIRED 10.
 

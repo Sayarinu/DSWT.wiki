@@ -112,3 +112,17 @@ The **DSWT** dashboard refreshes every 30 seconds:
 The server has been measured at about 1.2 trades a second (70 a minute). If the backlog keeps growing at that rate while response times stay low, players are trading faster than the server can pair them.
 
 Known gaps: nothing alerts if the server or Prometheus itself is down, so use an outside uptime check. The local log archive grows until the next `deploy` or `tidy`; `DiskPressure` warns at 15% free.
+
+
+## Custom Wonder Trade rollout
+
+Deploy the server, matcher, ledger migration and validator policy together.
+Release the clients after checking that strict submissions and recovery work
+against the updated stack. A ROM that has saved the preference uses journal
+format 2. Keep the updated patch and Companion installed for those saves.
+Monitor permanent Submit refusals
+(`dswt_submit_refusals_total`), oldest queue age and pending deliveries
+(`dswt_oldest_queue_age_seconds_by_mode` and `dswt_pending_deliveries_by_mode`).
+These use fixed generation and preference labels. Oldest delivery age helps
+spot offers awaiting acknowledgement, including cases the server cannot
+distinguish from a player leaving the game before collecting.

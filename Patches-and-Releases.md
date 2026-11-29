@@ -59,7 +59,7 @@ It checks the input's checksum, the patch, every patch step and the result, then
 
 3. Run the **Release patcher** workflow on `main` with that version. It checks the draft, builds DSWT Patcher on each system, makes each one patch a test dump and refuse bad input, then uploads the apps and `SHA256SUMS`, removes the patch archive from the draft (each app carries it) and publishes.
 
-Release notes use a collapsed **Core changes** list. Write short player-facing bullets and link each to its pull request. When the companion is included, publish `dswt.nds` and the accompanying third-party notices. Players can generate a private seed on the console during setup.
+Release notes use a collapsed **Core changes** list. Write short player-facing bullets and link each to its pull request. When the companion is included, publish `dswt.nds` and `dswt-companion-VERSION.zip`. The ZIP contains the ROM, installation instructions and its notices. Players can generate a private seed on the console during setup.
 
 ROMs never leave the maintainer's machine; CI sees only the patches. The apps are unsigned.
 

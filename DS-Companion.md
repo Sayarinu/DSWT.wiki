@@ -18,7 +18,7 @@ One `dswt.nds` handles all of them. A Gen IV save on the companion trades with p
 
 ## Install
 
-1. Download **[dswt.nds](https://github.com/Sayarinu/DSWT/releases/latest/download/dswt.nds)** and copy it to `sd:/roms/nds/dswt.nds`. To update, replace the existing file there.
+1. Download [`dswt.nds`](https://github.com/Sayarinu/DSWT/releases/latest/download/dswt.nds) or extract it from the Companion ZIP on the latest release. Copy it to `sd:/roms/nds/dswt.nds`, replacing the existing file when updating.
 2. Insert your game card before opening DSWT if you want to trade from the cartridge.
 3. In TWiLight Menu++, select DSWT, press **Y** and set **Run in** to **DSi mode**.
 4. For a physical cartridge, back up your save, insert the game, open DSWT and choose **Game Card**. See [Trading from a game card](#trading-from-a-game-card).
@@ -33,9 +33,12 @@ The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved netwo
 ## First run
 
 1. Pick your language. DSWT remembers it the next time you open the app.
-2. Choose **Select Game**, highlight the cartridge or save on the upper screen and press **A**.
-3. Follow the on-screen setup prompt. DSWT registers the save, makes a backup and opens Wonder Trade.
-4. Press **Y** on a party member to see its summary. Use **L** and **R** to switch between stats, IVs, EVs and moves. A message appears when a match is ready to collect.
+2. Choose whether to **Allow custom Pokémon** and confirm. The checkbox starts
+   off. Change it from **Custom Pokémon** in the source menu. It applies to the
+   next offer from any save on this SD card. See [Trading](Trading#allow-custom-pokémon).
+3. Choose **Select Game**, highlight the cartridge or save on the upper screen and press **A**.
+4. Follow the on-screen setup prompt. DSWT registers the save, makes a backup and opens Wonder Trade.
+5. Press **Y** on a party member to see its summary. Use **L** and **R** to switch between stats, IVs, EVs and moves. A message appears when a match is ready to collect.
 
 **"Load this save in the game and save once first"** means the file has never been saved by the game. Open it in the game, save once, then try again.
 
