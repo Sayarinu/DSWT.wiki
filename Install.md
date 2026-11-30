@@ -1,22 +1,20 @@
-DSWT is a patch. It changes your own copy of the game; no game files are included.
+DSWT is a patch for your own copy of the game. We do not provide any Nintendo files. Playing on a DSi or 3DS instead? See **[DS Companion](DS-Companion)**.
 
-## What you need
+## What You Need
 
-- **A dump of your own cartridge**: the US version of Platinum, Diamond, Pearl, HeartGold or SoulSilver, or a language listed on **[Language Support](Language-support)**. Black, White, Black 2 and White 2 (USA/Europe) are supported from the next release after v0.2.0; patched Gen V games run in DS mode only, which is melonDS's default.
+- **A dump of your own cartridge** of a Gen IV or Gen V game listed on **[Language Support](Language-Support)**. Trimmed dumps work.
+- **melonDS 1.1.** Patched Gen V games run in DS mode, which is melonDS's default.
+- **DSWT Patcher** for Windows, macOS or Linux, from the **[latest release](https://github.com/Sayarinu/DSWT/releases/latest)**.
 
-  Trimmed dumps work. DSWT Patcher tells you if your version isn't supported.
-- **melonDS 1.1.** The patched game is tested in melonDS only. To trade on a DSi or 3DS, use the **[DS Companion](DS-Companion)** instead.
-- **DSWT Patcher** for your computer, from the **[latest release](https://github.com/Sayarinu/DSWT/releases/latest)**.
+Use DSWT Patcher for every game. Other patching tools such as Flips don't work, because DSWT Patcher unpacks part of your ROM before patching.
 
-Other patching tools such as Flips don't work: DSWT Patcher unpacks part of your ROM before patching.
-
-## Patch your game
+## Patch Your Game
 
 1. Back up your save file.
 2. Open DSWT Patcher, choose your ROM and save the patched copy. It checks your ROM, explains any problem and verifies the result. Your original file is never changed.
 3. Give the patched ROM the same name as your save, then open it in melonDS. melonDS finds a save by name: `Platinum.nds` uses `Platinum.sav`.
 
-## First launch
+## First Launch
 
 The apps aren't code-signed:
 

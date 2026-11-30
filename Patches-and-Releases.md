@@ -1,6 +1,6 @@
 A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one patch per supported cartridge, so players download one file. Releases never contain ROMs: unchanged parts of the game always come from the player's own copy.
 
-## Supported cartridges
+## Supported Cartridges
 
 [`client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/client/games/compatibility.json) lists every verified dump: game, header game code, revision, language, size and checksums. A patch is chosen by the dump's full SHA-256 only. File names, labels and game codes can't select one, because some regions share a game code. European English Platinum, for example, reads `CPUE` revision 10.
 
@@ -8,7 +8,7 @@ A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one
 - A new cartridge needs its own verified dump, its own target and its own tests before it's supported.
 - `python3 scripts/port/identify-rom.py ROM` checks a dump without changing it.
 
-## Make a patch bundle
+## Make a Patch Bundle
 
 Generation needs Python 3.12+ and Docker, and a clean, committed tree. On Apple Silicon, Diamond, Pearl, Black 2 and White 2 need an x86-64 Linux host ([Docker on Apple Silicon](Build-from-Source#docker-on-apple-silicon)).
 
@@ -28,7 +28,7 @@ Add one `--pair BASE TARGET` per cartridge. Copy each built ROM out of `game/` b
 
 Every patch applies to the player's ROM followed by its unpacked game code. HeartGold and SoulSilver compress their code, so this lets their patches copy unchanged code from the player's own ROM; Platinum, Diamond and Pearl have nothing to unpack. Generic BPS patchers can't build that input, which is why only DSWT Patcher is supported.
 
-## Release checks
+## Release Checks
 
 Generation stops, publishing nothing, if a patch or the game it builds holds anything that doesn't belong in a release:
 
@@ -39,7 +39,7 @@ Generation stops, publishing nothing, if a patch or the game it builds holds any
 
 Each patch is made twice and must match byte for byte, then applied by both Flips and the project's own applier, and through DSWT Patcher's code path, to reproduce the build exactly. The `audit/` folder keeps the evidence and is never packaged.
 
-## Apply a patch
+## Apply a Patch
 
 ```sh
 python3 tools/bps-patch/patcher.py apply --manifest game/bundles/0.1.0/manifest.json \
@@ -48,7 +48,7 @@ python3 tools/bps-patch/patcher.py apply --manifest game/bundles/0.1.0/manifest.
 
 It checks the input's checksum, the patch, every patch step and the result, then writes a new file. It never replaces an existing file or changes the input.
 
-## Publish a release
+## Publish a Release
 
 1. Merge to `main`, then build and generate the bundle from that commit with the production profile.
 2. Package it and upload a draft release tagged at the bundle's commit:
@@ -65,7 +65,7 @@ ROMs never leave the maintainer's machine; CI sees only the patches. The apps ar
 
 Run DSWT Patcher from source with `python3 tools/patcher-app/dswt_patcher.py --bundle DIR`. It also has a command-line mode (`--input ROM [--output FILE]`, `--self-test`). Its look is drawn from scratch in `menu_style.py`; nothing comes from any game.
 
-## Service image audit
+## Service Image Audit
 
 The **Publish service images** workflow builds the server and validator images and audits them before pushing to private packages. You can run the same audit locally:
 

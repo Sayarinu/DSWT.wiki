@@ -1,6 +1,6 @@
 This is the Wonder Trade v1 contract between the game and the server, and the rules that stop a Pokémon being lost or duplicated.
 
-## In short
+## In Short
 
 - The DS can't use gRPC, so the game sends small fixed-layout binary messages over HTTPS (`POST /wt/v1`) to a C++ gateway. Behind the gateway, services talk gRPC privately ([`server/proto/trade.proto`](https://github.com/Sayarinu/DSWT/blob/main/server/proto/trade.proto)). [`protocol/wire.py`](https://github.com/Sayarinu/DSWT/blob/main/protocol/wire.py) checks message shapes for test clients.
 - Each save **enrolls** once and gets a random save ID plus a secret credential that only it knows.
@@ -15,11 +15,11 @@ This is the Wonder Trade v1 contract between the game and the server, and the ru
                                      Matcher ──► PostgreSQL ledger ──► off-site backups
 ```
 
-## Enrollment and identity
+## Enrollment and Identity
 
 The game stores a random 16-byte enrollment ID and a 32-byte credential, then enrolls. The server returns a random 16-byte save ID and keeps only a verifier: SHA-256 of ASCII `DSWT save credential v1`, a zero byte, the save ID and the credential, compared in constant time. Enrolling again with the same ID and credential returns the same identity; a different credential reveals nothing.
 
-### Game variants
+### Game Variants
 
 Enroll's `build` u32 names the save's game: `family << 24 | version << 16 | language << 8 | revision`, using the games' own version and language IDs and the ROM header revision. US English Platinum clients send legacy code `1`; European English Platinum sends `0x020C020A`.
 
@@ -33,7 +33,7 @@ For example, `0x020C0201` is English Platinum Rev 1. Any other code is `INVALID_
 
 Families 1–3 are Gen IV and families 4–5 are Gen V. The two generations trade in separate pools: a Gen V save's Pokémon is validated as PK5, and its offers only ever pair with other Gen V offers.
 
-## Operations and counters
+## Operations and Counters
 
 - Every change carries a nonzero 16-byte operation ID and a 64-bit counter, both saved by the game before sending. Counters start at 1.
 - The server looks up the operation ID first. An identical retry returns the recorded result. The same ID with a different body is a conflict. The request hash is SHA-256 of frame bytes 0–39 plus 72 to the end, leaving out the credential.
@@ -59,7 +59,7 @@ journal.
 
 Names are screened too. The validator checks the nickname, when the player gave one, and the original trainer's name against the Nintendo Switch word list, the newest games' online rules. Exact species names, official Pokémon terms and a reviewed list of innocent names it catches by accident (such as Lulu or grape) are exempt. Each offer records which screening rule it passed. The matcher pairs only offers that passed the current rule, and the backend screens older offers. An offer whose name fails is never delivered: the owner gets it back, as a return.
 
-## DS messages
+## DS Messages
 
 HTTP/1.1 `POST /wt/v1`, `Content-Type: application/octet-stream`, one `Content-Length`. Successful replies advertise connection reuse with `X-DSWT-Visit: 1`. Patched games can request `Connection: keep-alive` for the remaining requests in a trade action. `Connection: close` works for every request. No redirects, chunking or compression. Headers up to 2 KiB, bodies up to 4 KiB. Connect and TLS within 30 s, an established request within 15 s, with no more than 5 s without progress. Credentials and raw bodies are never logged.
 
@@ -67,7 +67,7 @@ Version `2` is version `1` plus server returns. Version `3` adds the refusal rea
 
 All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes. Fields are serialised one by one, never as a C struct. Unknown versions, operations, results, nonzero reserved fields and inconsistent lengths are refused. A reply's opcode and request ID must match the request before it can affect a save.
 
-### Request header (72 bytes plus counter)
+### Request Header (72 Bytes Plus Counter)
 
 | Offset | Bytes | Field |
 |---:|---:|---|
@@ -80,7 +80,7 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 | 40 | 32 | Credential; never zero |
 | 72 | 8 | Counter; zero for Enroll and reads |
 
-### Response header (44 bytes)
+### Response Header (44 Bytes)
 
 `WTDS`, version, opcode, body length, request ID, then result u16, refusal u16, the next counter u64 and the durable event high-water mark u64. Only `OK` has a body. Unauthenticated replies show zero counters.
 
@@ -130,7 +130,7 @@ The [validator](https://github.com/Sayarinu/DSWT/blob/main/validator/README.md) 
 
 Every asset has a random server ID and exactly one owner. A payload digest identifies bytes, not a unique Pokémon: two legitimate Pokémon can be identical. Trade IDs, receipts and assets in a request must belong to the caller, and guessing other IDs reveals nothing. Only the matcher's internal role can match; the gateway can't, and the validator grants no ownership.
 
-### Trade steps
+### Trade Steps
 
 | Step | What must happen |
 |---|---|
@@ -146,7 +146,7 @@ Every asset has a random server ID and exactly one owner. A payload digest ident
 
 A submitted Pokémon is never restored on a timeout or `NOT_FOUND` alone. Only a recorded rejection, a return receipt, or proof that another operation used its counter allows it. That proof is the next durable event after the client's cursor carrying a different operation ID.
 
-## The journal
+## The Journal
 
 Each game reserves two unused 64 KiB flash sectors, at `0x30000` and `0x70000`, as mirrored journal banks. Each starts with one 4096-byte record:
 
@@ -173,7 +173,7 @@ stores its setting on the SD card and attaches it when it creates a new Submit.
 
 A new journal is only created in blank sectors, all `0x00` or all `0xFF`, or over what a cut first journal write left behind: banks with no valid seal whose fixed empty-record bytes are unchanged or erased. These are erased and checked first. Anything unknown is left for inspection.
 
-## Save layouts
+## Save Layouts
 
 Each layout file lists the verified cartridges and the pinned upstream it was taken from:
 
@@ -185,7 +185,7 @@ Each layout file lists the verified cartridges and the pinned upstream it was ta
 
 The second half mirrors the first at `+0x40000`, and the journal sectors are unused in every game. HeartGold and SoulSilver only save changed PC boxes, so the game marks every box changed before its two saves, and digests treat the box-changed flags as zero. Deleting the save erases the journals too, so it's gated like the other games' delete paths.
 
-## Failure cases
+## Failure Cases
 
 | Failure | Recovery |
 |---|---|

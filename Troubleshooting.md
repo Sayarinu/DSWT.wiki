@@ -1,6 +1,6 @@
 Every step of a trade is saved, so an interrupted trade picks up where it left off.
 
-## Common problems
+## Common Problems
 
 | Problem | What to do |
 |---|---|
@@ -15,7 +15,7 @@ Every step of a trade is saved, so an interrupted trade picks up where it left o
 
 Using the DS Companion on a DSi or 3DS? Its Wi-Fi, backup and support codes are on the **[DS Companion](DS-Companion#troubleshooting)** page.
 
-## Keep your save safe
+## Keep Your Save Safe
 
 - **Don't** restore an old save, load a savestate or copy a save to get around an error. The server tracks each save's progress, so an older copy stops at verification and can lose its pending trade.
 - **Let the game finish saving** and close melonDS normally. On a normal emulator, a crash before the save reaches your disk can put your save behind the server, which can lose or duplicate a Pokémon.

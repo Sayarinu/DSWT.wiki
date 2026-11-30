@@ -1,6 +1,6 @@
 pret's decompilations build the US English games only. For other languages DSWT adds Wonder Trade to the cartridge's own game instead of rebuilding it. French, German, Italian, Spanish, Japanese and Korean Platinum, French, German, Italian and Spanish HeartGold, SoulSilver, Diamond and Pearl, Korean HeartGold, SoulSilver, Diamond and Pearl, and Japanese HeartGold and SoulSilver, are built this way.
 
-## How a port works
+## How a Port Works
 
 1. **Map the game.** The pristine US Rev 1 build lists every function and its address. `scripts/port/port-platinum.py` finds each one in your dump by matching its bytes, ignoring the parts that hold addresses, and then follows calls and data references from the ones it found.
 2. **Prove the code matches.** The files the Wonder Trade patch changes (`main.c`, `savedata.c`, `start_menu.c`, `game_start.c`) are compiled for your language, unpatched, and must match the dump byte for byte. Where a European cartridge differs from US Rev 1, the difference is written down in `client/games/retail/platinum-european-build.patch`.
@@ -9,7 +9,7 @@ pret's decompilations build the US English games only. For other languages DSWT 
 
 `client/games/retail/platinum-port.patch` holds the few source changes only a port needs: the start menu keeps its retail layout because untouched game code still reads it, and `main.c` shares the game's own wake flag.
 
-## What is checked
+## What Is Checked
 
 The tool writes a ROM only if every check passes:
 
@@ -22,7 +22,7 @@ The tool writes a ROM only if every check passes:
 - At least 32 KiB of main memory stays free after the game sets up its heaps.
 - Reading the new ROM back, the game's code changed only at the redirects, the heap count, the arena start and the module's load entry.
 
-## Build a port
+## Build a Port
 
 ```sh
 ROM_REVISION=1 ./scripts/build/build-rom.sh --pristine
@@ -38,7 +38,7 @@ Japanese and Korean Platinum leave out some of the text banks the US game has, s
 
 A few game functions differ from US only in small, checked details, such as a text bank number. `REVIEWED` in `scripts/port/retail_port/platinum.py` lists each one with exactly how many bytes may differ; any other difference stops the port.
 
-## Menu labels
+## Menu Labels
 
 The Platinum start menu fits about 88 pixels of text. The label comes from `WonderTrade_Text_MenuLabel` in `client/games/res/text/wonder_trade.json`: Italian and Spanish use **SCAMBIO PRODIG.** and **INT. PRODIGIOSO**; Japanese and Korean use **ミラクルこうかん** and **미라클교환**.
 
@@ -60,7 +60,7 @@ python3 scripts/port/port-hgss.py heartgold fr /path/to/your/french-heartgold.nd
 
 The game is `heartgold` or `soulsilver` (build the workspaces with `ROM_GAME=soulsilver` for SoulSilver), and the language is `fr`, `de`, `it`, `es`, `ko` or `ja`. Japanese and Korean renumber the message banks the code uses, as Japanese and Korean Platinum do. Japanese also applies `client/games/retail/heartgold-japanese-build.patch`, its start menu, save and touch menu code, and assembles overlay 27 from that source instead of reusing the workspace's object. Rebuild the Wonder Trade workspace after changing its text: the port compiles against that build.
 
-## Menu labels on HeartGold
+## Menu Labels on HeartGold
 
 The HeartGold menu slot fits 72 pixels and an action button shows about 107. HeartGold reads its own bank (`client/games/files/msgdata/msg/msg_0829.json`), so its labels can differ from Platinum's:
 

@@ -1,6 +1,6 @@
-The DS Companion lets you Wonder Trade on a real console. It's a separate app that runs on a DSi or 3DS through TWiLight Menu++, connects over normal WPA2 Wi-Fi and trades from a save on your SD card or a supported cartridge in the game card slot. It works with saves from the [patched game](Install) and with saves from the unmodified game.
+The DS Companion lets you Wonder Trade and trade with friends on a real console. It's a separate app that runs on a DSi or 3DS through TWiLight Menu++, connects over normal WPA2 Wi-Fi and trades from a save on your SD card or a supported cartridge in the game card slot. It works with saves from the [patched game](Install) and with saves from the unmodified game.
 
-## Which games
+## Which Games
 
 | Game | Companion |
 |---|---|
@@ -9,7 +9,7 @@ The DS Companion lets you Wonder Trade on a real console. It's a separate app th
 
 One `dswt.nds` handles all of them. A Gen IV save on the companion trades with players of every Gen IV game, and a Gen V save with players of every Gen V game, including those on the patched game in melonDS.
 
-## What you need
+## What You Need
 
 - **A DSi or 3DS with [TWiLight Menu++](https://github.com/DS-Homebrew/TWiLightMenu)**, able to start the companion in **DSi mode**. A DS Lite or original DS can't join WPA2 networks.
 - **For an SD save, your own ROM of the game.** The companion reads names, moves and other game data from your ROM; nothing from the game is built in. The ROM must have the save's exact name: `Platinum.sav` needs `Platinum.nds`.
@@ -30,12 +30,12 @@ One `dswt.nds` handles all of them. A Gen IV save on the companion trades with p
 
 The companion keeps its own files in `sd:/_nds/dswt/`: its log, your saved network and your backups.
 
-## First run
+## First Run
 
 1. Pick your language. DSWT remembers it the next time you open the app.
-2. Choose whether to **Allow custom Pokémon** and confirm. The checkbox starts
+2. Choose whether to **Allow custom** and confirm. The checkbox starts
    off. Change it from **Custom Pokémon** in the source menu. It applies to the
-   next offer from any save on this SD card. See [Trading](Trading#allow-custom-pokémon).
+   next offer from any save on this SD card. See [Custom Pokémon](Trading#custom-pokémon).
 3. Choose **Select Game**, highlight the cartridge or save on the upper screen and press **A**.
 4. Follow the on-screen setup prompt. DSWT registers the save, makes a backup and opens Wonder Trade.
 5. Press **Y** on a party member to see its summary. Use **L** and **R** to switch between stats, IVs, EVs and moves. A message appears when a match is ready to collect.
@@ -79,7 +79,24 @@ Trading works the same as in the patched game ([Trading](Trading)):
 
 One offer at a time per save. You can turn the console off with an offer waiting and collect later.
 
-## Trading from a game card
+## Friend Trade
+
+Trade with a friend who also uses the Companion, using a short code instead of a random match.
+
+1. Open your save and choose **Friend Trade**.
+2. One player chooses **Create a code**. The Companion shows a 10-character **trade code**. Share it with your friend.
+3. The other player chooses **Enter a code** and types it on the keypad (0–9 and a–f).
+4. Each player chooses a Pokémon to show. **"Show this Pokémon to your friend?"** sends a preview only; nothing is traded yet.
+5. Check your friend's offer and trainer, then confirm. When both confirm, the server swaps the two Pokémon at the same moment.
+
+Good to know:
+
+- A code works once and expires after ten minutes. **"This trade code is no longer available."** means it was used or expired; create a new one.
+- Both players must choose the same **Custom** setting. If they differ, the Companion says **"Your friend chose a different Custom Trade setting."** See [Custom Pokémon](Trading#custom-pokémon).
+- Both Pokémon are checked the same way as a Wonder Trade, and each must fit the other player's game.
+- A lost connection or power cut during a friend trade recovers like any other trade: open the save again and the Companion finishes it.
+
+## Trading from a Game Card
 
 DSWT can trade straight from the Pokémon game in the console's game card slot. You don't need a ROM or a save on the SD card for this, only the SD card that holds DSWT.
 
@@ -95,7 +112,7 @@ Cartridge trades have been tested with Platinum and White on a DSi and SoulSilve
 
 **If you swap cartridges while DSWT is open,** it won't use the new card for the save you had selected. It shows **"Could not read the Game Card. Reinsert it and try again."** To trade from the new card, close DSWT and open it again with that card inserted.
 
-### Known limits
+### Known Limits
 
 - **Supported cartridges:** Diamond, Pearl, Platinum, HeartGold and SoulSilver in every language, and English Black, White, Black 2 and White 2. Other Gen V cartridges, and revisions DSWT doesn't recognise, show a read-only preview. Dump their save to the SD card and trade from the file instead.
 - **Read-only preview:** if DSWT can't open a cartridge for trading, it shows the party as **"(read only)"** and changes nothing. This happens when the cartridge was inserted after DSWT started, when DSWT doesn't recognise it, or when its save chip isn't a type DSWT can write. Insert the cartridge before opening DSWT. `sd:/_nds/dswt/companion-log.txt` says which applies.
@@ -109,7 +126,7 @@ If it can't make the backup, for example because the SD card is full, it changes
 
 **Backups are for repair only.** Restoring one after a trade stops that save from trading again, because the server knows it's an older copy. Keep them in case a save is damaged, and ask in an [issue](https://github.com/Sayarinu/DSWT/issues) before restoring one.
 
-## Moving a save between the companion and the patched game
+## Moving a Save Between the Companion and the Patched Game
 
 The companion changes a save exactly as the patched game does, so you can move a save between the two at any time, even with an offer waiting:
 
@@ -120,7 +137,7 @@ Always move the newest copy and stop using the old one. Two copies of the same s
 
 You can also play the save in the unmodified game between visits to the companion. The companion catches up with whatever you did when you open the save again. In Black, White, Black 2 and White 2 that includes a Pokémon you received and then moved to the Battle Box.
 
-## If the power goes off
+## If the Power Goes Off
 
 Every step of a trade is saved, so a cut during a trade recovers the next time you open the save in the companion or the patched game. Still, wait for **"Saving and contacting the Wonder Trade server... Do not turn off the power."** to finish before you switch off.
 
@@ -133,7 +150,7 @@ Some cases the companion can't sort out by itself, all only after a cut and then
 
 If the companion was interrupted while making an offer, open the save in the **companion** again before the patched game: the patched game shows its recovery screen and changes nothing until the companion has finished. Otherwise, open the save in the companion or the patched game first after a cut, and all of these are avoided.
 
-## Support codes
+## Support Codes
 
 Errors show a **Support code**. The companion uses these of its own:
 

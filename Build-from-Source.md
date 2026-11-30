@@ -1,6 +1,6 @@
 You need Python 3.12+, Docker and a legally supplied dump of the cartridge you build for. Nothing under `game/` is ever committed: it holds the upstream workspaces, builds, keys and saves.
 
-## How the build works
+## How the Build Works
 
 DSWT doesn't contain the games. Each build prepares a local workspace from the pinned [pret](https://github.com/pret) decompilation, adds the project's code from `client/` and builds inside a container, or natively with the macOS mode below.
 
@@ -12,9 +12,9 @@ DSWT doesn't contain the games. Each build prepares a local workspace from the p
 
 Preparing never overwrites your own edits in a workspace. If you changed a generated file, move the workspace aside first.
 
-## Build the patched game
+## Build the Patched Game
 
-The game needs a connection profile: the server's hostname, address, port and key pins. Use the one from your [local stack](Local-Testing) or your [server](Deployment).
+The game needs a connection profile: the server's hostname, address, port and key pins. Use the one from your local stack or your server (see [Running the Server](Running-the-Server)).
 
 ```sh
 WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-rom.sh
@@ -27,6 +27,8 @@ WONDER_TRADE_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-ro
 | `ROM_BUILD_JOBS` | Parallel build jobs (default 1) |
 | `ROM_BUILD_HOST` | `docker` (default) or `macos` for native Diamond/Pearl and Black 2/White 2 builds |
 | `DSWT_BW2_ROM` / `DSWT_BW_ROM` | Your own USA/Europe dump of Black 2/White 2 or Black/White; required for those games |
+| `DSWT_WFC_DOMAIN` | The Wi-Fi domain for the GTS and trading with friends. Development builds default to `wfc.dswt.invalid`, which connects nowhere |
+| `DSWT_WFC_RELEASE` | `1` uses the production domain `dswt.sayarin.xyz`. Production Wonder Trade builds turn it on automatically |
 
 Outputs:
 
@@ -99,7 +101,7 @@ The [DS Companion](DS-Companion) is a separate DSi app in `client/companion/`, b
 CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-companion.sh
 ```
 
-The ROM is `game/companion/dswt.nds`. The default connection profile points to the production server. For a local server, supply `CONNECTION_PROFILE` as described in [Local Testing](Local-Testing#test-on-a-dsi-or-3ds). Set `CP_CARD_SAVE_WRITES=1` to build the cartridge-trading variant used in the release. Local builds default to read-only cartridge access. `COMPANION_BUILD_JOBS` sets the number of parallel build jobs.
+The ROM is `game/companion/dswt.nds`. The default connection profile points to the production server. For a local server, supply the profile from your local stack as `CONNECTION_PROFILE`; a real console needs the stack to listen on your private LAN address (`stack.py up --listen` and `stack.py console-profile`). Set `CP_CARD_SAVE_WRITES=1` to build the cartridge-trading variant used in the release. Local builds default to read-only cartridge access. `COMPANION_BUILD_JOBS` sets the number of parallel build jobs.
 
 The companion's host tests run without a console:
 
@@ -111,7 +113,7 @@ ctest --test-dir game/companion-tests --output-on-failure
 
 Use `scripts/build/package-companion.py` to package the homebrew. It includes the project license, the license texts under `LICENSES/` and the applicable component notices under `licensing/`. The release notice must identify where recipients can obtain the exact BlocksDS `sys/crts` sources used in the build. See [NOTICE](https://github.com/Sayarinu/DSWT/blob/main/NOTICE).
 
-## Check the original build
+## Check the Original Build
 
 `--pristine` builds the unmodified game in a separate workspace and checks it matches the retail cartridge byte for byte:
 
@@ -120,7 +122,7 @@ ROM_REVISION=0 ./scripts/build/build-rom.sh --pristine
 ROM_GAME=heartgold ./scripts/build/build-rom.sh --pristine
 ```
 
-## Identify a dump
+## Identify a Dump
 
 ```sh
 python3 scripts/port/identify-rom.py /path/to/rom.nds
@@ -128,10 +130,10 @@ python3 scripts/port/identify-rom.py /path/to/rom.nds
 
 It names the game and the planned patch for a verified dump, and explains anything else. It never changes the file.
 
-## Updating an upstream
+## Updating an Upstream
 
 Record the new revision in `client/games/UPSTREAM.md` and the matching `client/games/upstream*.json`, keep upstream notices, and rebuild with `--pristine` to prove the checksums still match.
 
 ## Checks
 
-The checks CI runs, and how to run them yourself, are listed in [AGENTS.md](https://github.com/Sayarinu/DSWT/blob/main/AGENTS.md#checks).
+CI runs on every pull request. The workflows are in [`.github/workflows/`](https://github.com/Sayarinu/DSWT/tree/main/.github/workflows).
