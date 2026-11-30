@@ -65,6 +65,15 @@ ROMs never leave the maintainer's machine; CI sees only the patches. The apps ar
 
 The desktop build needs Git and a JDK with `javac` (use OpenJDK 21). It verifies the original UPR ZX 4.6.1 archive, applies the DSWT source changes in `tools/randomizer/` and packages the resulting jar, complete modified source and license. To build offline, pass the cached upstream archive to `build_app.py --randomizer-source FILE`. The source zip includes `dswt/build.py`, which rebuilds the jar with Python and a JDK.
 
+For a cartridge regression check, export a settings file in the editor and compare the two fixed-seed outputs locally. The checker requires OpenJDK, the original UPR ZX 4.6.1 jar, the DSWT jar and your own ROMs. It checks NitroFS files and individual NARC members and flags content changed by both the game patch and the randomizer for review.
+
+```sh
+python3 tools/randomizer/__tests__/check_settings.py \
+    --upstream-jar /path/to/PokeRandoZX.jar --dswt-jar /path/to/dswt-randomizer.jar \
+    --reference /path/to/reference.nds --patched /path/to/wonder-trade.nds \
+    --settings /path/to/settings.rnqs
+```
+
 Run DSWT Patcher from source with `python3 tools/patcher-app/dswt_patcher.py --bundle DIR`. It also has a command-line mode (`--input ROM [--output FILE]`, `--self-test`). Its look is drawn from scratch in `menu_style.py`; nothing comes from any game.
 
 ## Service image audit

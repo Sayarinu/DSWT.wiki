@@ -13,11 +13,12 @@ Other patching tools such as Flips don't work: DSWT Patcher unpacks part of your
 ## Patch your game
 
 1. Back up your save file.
-2. Open DSWT Patcher and choose your ROM.
-3. To randomize, install Java 11 or later and open **Randomizer**. Toggle starters, trainers, wild encounters, static encounters or trade evolutions, then choose **Back**. All settings start off. The release includes the randomizer.
-4. Choose **Save patched ROM**. A used filename gets a number, such as `Platinum (1).nds`. Match your save to the filename shown when saving finishes.
+2. Choose your cartridge dump or an unrandomized Wonder Trade ROM from the matching release.
+3. To randomize, install Java 11 or later, open the **Randomizer** tab in DSWT Patcher, pick your settings, then choose **Save randomized ROM**. Java runs in the background. The editor offers Pokémon stats, types, abilities, evolutions, starters, wild and static encounters, trainers, moves, TMs/HMs, tutors, in-game trades, field items, shops, Pickup and game-specific tweaks. Open **Presets & seeds** to share a preset or enter a settings string. Switching to the **Patcher** tab keeps your selections. Race mode, custom names and batch exports are available in the editor.
+4. For a patch-only copy, choose **Save patched ROM**. For the five common switches, open **Quick settings**, choose starters, trainers, wild encounters, static encounters or trade evolutions, then return and save in the patcher.
+5. A used output name gets a number. Match your save to the filename shown after export.
 
-Randomization supports English Gen V, the supported French, German, Italian, Spanish and Korean Gen IV revisions, and Japanese Platinum, HeartGold and SoulSilver. You can still patch the other supported cartridges for Wonder Trade.
+The DSWT editor recognizes all 45 verified 0.6.0 Wonder Trade outputs. Each game exposes the features its ROM implements. Japanese Diamond and Pearl lack UPR's Double Battle Mode hook.
 
 ## First launch
 
