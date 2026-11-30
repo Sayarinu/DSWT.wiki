@@ -63,6 +63,8 @@ Release notes use a collapsed **Core changes** list. Write short player-facing b
 
 ROMs never leave the maintainer's machine; CI sees only the patches. The apps are unsigned.
 
+The patcher build also needs a JDK with `javac` (use OpenJDK 21). It downloads and verifies the pinned DSWT randomizer source, compiles the headless jar and includes the corresponding source and license in each release zip. To build offline, pass the cached source archive to `build_app.py --randomizer-source FILE`. For a source checkout of the desktop app, build `dswt-randomizer.jar` beside `dswt_patcher.py` using the fork's `dswt/build.py`. [DSWT randomizer](https://github.com/Sayarinu/dswt-randomizer)
+
 Run DSWT Patcher from source with `python3 tools/patcher-app/dswt_patcher.py --bundle DIR`. It also has a command-line mode (`--input ROM [--output FILE]`, `--self-test`). Its look is drawn from scratch in `menu_style.py`; nothing comes from any game.
 
 ## Service image audit
