@@ -2,13 +2,13 @@ You need Python 3.12+, Docker and a legally supplied dump of the cartridge you b
 
 ## How the Build Works
 
-DSWT doesn't contain the games. Each build prepares a local workspace from the pinned [pret](https://github.com/pret) decompilation, adds the project's code from `client/` and builds inside a container, or natively with the macOS mode below.
+DSWT doesn't contain the games. Each build prepares a local workspace from the pinned [pret](https://github.com/pret) decompilation, adds the project's code from `src/client/` and builds inside a container, or natively with the macOS mode below.
 
 | Game | Upstream | Workspace |
 |---|---|---|
-| Platinum | pokeplatinum (`client/games/upstream.json`) | `game/pokeplatinum/` |
-| HeartGold, SoulSilver | pokeheartgold (`client/games/upstream-pokeheartgold.json`) | `game/pokeheartgold/` |
-| Diamond, Pearl | pokediamond (`client/games/upstream-pokediamond.json`) | `game/pokediamond/` |
+| Platinum | pokeplatinum (`src/client/games/upstream.json`) | `game/pokeplatinum/` |
+| HeartGold, SoulSilver | pokeheartgold (`src/client/games/upstream-pokeheartgold.json`) | `game/pokeheartgold/` |
+| Diamond, Pearl | pokediamond (`src/client/games/upstream-pokediamond.json`) | `game/pokediamond/` |
 
 Preparing never overwrites your own edits in a workspace. If you changed a generated file, move the workspace aside first.
 
@@ -95,7 +95,7 @@ HeartGold and SoulSilver builds leave the game code uncompressed, so their patch
 
 ## Build the DS Companion
 
-The [DS Companion](DS-Companion) is a separate DSi app in `client/companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
+The [DS Companion](DS-Companion) is a separate DSi app in `src/client/companion/`, built with the pinned BlocksDS toolchain in a container. It needs the same connection profile as the game:
 
 ```sh
 CONNECTION_PROFILE=game/local-e2e/tls/connection.json ./scripts/build/build-companion.sh
@@ -106,12 +106,12 @@ The ROM is `game/companion/dswt.nds`. The default connection profile points to t
 The companion's host tests run without a console:
 
 ```sh
-cmake -S client/companion/tests -B game/companion-tests
+cmake -S src/client/companion/tests -B game/companion-tests
 cmake --build game/companion-tests --parallel 2
 ctest --test-dir game/companion-tests --output-on-failure
 ```
 
-Use `scripts/build/package-companion.py` to package the homebrew. It includes the project license, the license texts under `LICENSES/` and the applicable component notices under `licensing/`. The release notice must identify where recipients can obtain the exact BlocksDS `sys/crts` sources used in the build. See [NOTICE](https://github.com/Sayarinu/DSWT/blob/main/NOTICE).
+Use `scripts/build/package-companion.py` to package the homebrew. It includes the project license, the license texts under `LICENSES/` and the applicable component notices under `LICENSES/notices/`. The release notice must identify where recipients can obtain the exact BlocksDS `sys/crts` sources used in the build. See [NOTICE](https://github.com/Sayarinu/DSWT/blob/main/NOTICE).
 
 ## Check the Original Build
 
@@ -132,7 +132,7 @@ It names the game and the planned patch for a verified dump, and explains anythi
 
 ## Updating an Upstream
 
-Record the new revision in `client/games/UPSTREAM.md` and the matching `client/games/upstream*.json`, keep upstream notices, and rebuild with `--pristine` to prove the checksums still match.
+Record the new revision in `src/client/games/UPSTREAM.md` and the matching `src/client/games/upstream*.json`, keep upstream notices, and rebuild with `--pristine` to prove the checksums still match.
 
 ## Checks
 

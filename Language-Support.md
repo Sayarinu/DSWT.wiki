@@ -28,4 +28,4 @@ Other Gen V languages aren't supported yet.
 - Gen IV and Gen V don't trade with each other.
 - A Pokémon only goes to a game that can hold it. A Platinum-only form, for example, never goes to Diamond or Pearl.
 
-The patched game is made for melonDS 1.1. To trade on a DSi or 3DS, use the **[DS Companion](DS-Companion)**. The exact cartridge versions are listed in [`client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/client/games/compatibility.json).
+The patched game is made for melonDS 1.1. To trade on a DSi or 3DS, use the **[DS Companion](DS-Companion)**. The exact cartridge versions are listed in [`src/client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/games/compatibility.json).

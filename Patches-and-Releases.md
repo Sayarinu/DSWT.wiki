@@ -2,7 +2,7 @@ A release is **DSWT Patcher** for Windows, macOS and Linux. Each app carries one
 
 ## Supported Cartridges
 
-[`client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/client/games/compatibility.json) lists every verified dump: game, header game code, revision, language, size and checksums. A patch is chosen by the dump's full SHA-256 only. File names, labels and game codes can't select one, because some regions share a game code. European English Platinum, for example, reads `CPUE` revision 10.
+[`src/client/games/compatibility.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/games/compatibility.json) lists every verified dump: game, header game code, revision, language, size and checksums. A patch is chosen by the dump's full SHA-256 only. File names, labels and game codes can't select one, because some regions share a game code. European English Platinum, for example, reads `CPUE` revision 10.
 
 - Each dump must be decrypted and full size (64 MiB for Diamond and Pearl, 128 MiB for the others). A trimmed dump is accepted if padding it with `0xFF` gives a listed checksum.
 - A new cartridge needs its own verified dump, its own target and its own tests before it's supported.

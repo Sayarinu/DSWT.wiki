@@ -1,4 +1,4 @@
-The server runs with Docker Compose. This page is the short version; the code in `server/`, `deploy/` and `tools/local-stack/` is the full reference.
+The server runs with Docker Compose. This page is the short version; the code in `src/server/`, `deploy/` and `tools/local-stack/` is the full reference.
 
 ## On Your Own Machine
 

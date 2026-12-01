@@ -13,15 +13,16 @@ DSWT has three parts: the patched games, the DS Companion and the server. They t
 
 | Path | Contents |
 |---|---|
-| `client/core/` | Shared DS code: the trade engine, journal, TLS connection and save layouts |
-| `client/games/` | The changes added to each game, plus the pinned upstream versions |
-| `client/companion/` | The DS Companion |
-| `server/` | The C++ server: Wonder Trade gateway, backend, matcher, ledger, and the Wi-Fi, matchmaking and GTS services |
-| `validator/` | The legality validator (GPL; see its notices) |
-| `protocol/` | The Wonder Trade wire format shared by the games and the server |
+| `src/client/core/` | Shared DS code: the trade engine, journal, TLS connection and save layouts |
+| `src/client/games/` | The changes added to each game, plus the pinned upstream versions |
+| `src/client/companion/` | The DS Companion |
+| `src/server/` | The C++ server: Wonder Trade gateway, backend, matcher, ledger, and the Wi-Fi, matchmaking and GTS services |
+| `src/validator/` | The legality validator (GPL; see its notices) |
+| `src/shared/protocol/` | The Wonder Trade wire format shared by the games and the server |
 | `deploy/` | Docker Compose, Terraform and monitoring for the server |
 | `scripts/` | Build, prepare and port scripts |
 | `tools/` | DSWT Patcher, the local test stack, release and image audit tools, and builder images |
+| `LICENSES/` | License texts, component notices in `notices/`, and the redistribution record |
 
 The games themselves are never in the repository. Builds start from the pinned [pret](https://github.com/pret) decompilations and your own cartridge dumps.
 

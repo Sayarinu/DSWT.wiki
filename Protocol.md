@@ -2,7 +2,7 @@ This is the Wonder Trade v1 contract between the game and the server, and the ru
 
 ## In Short
 
-- The DS can't use gRPC, so the game sends small fixed-layout binary messages over HTTPS (`POST /wt/v1`) to a C++ gateway. Behind the gateway, services talk gRPC privately ([`server/proto/trade.proto`](https://github.com/Sayarinu/DSWT/blob/main/server/proto/trade.proto)). [`protocol/wire.py`](https://github.com/Sayarinu/DSWT/blob/main/protocol/wire.py) checks message shapes for test clients.
+- The DS can't use gRPC, so the game sends small fixed-layout binary messages over HTTPS (`POST /wt/v1`) to a C++ gateway. Behind the gateway, services talk gRPC privately ([`src/server/proto/trade.proto`](https://github.com/Sayarinu/DSWT/blob/main/src/server/proto/trade.proto)). [`src/shared/protocol/wire.py`](https://github.com/Sayarinu/DSWT/blob/main/src/shared/protocol/wire.py) checks message shapes for test clients.
 - Each save **enrolls** once and gets a random save ID plus a secret credential that only it knows.
 - Every change is an **operation** with its own ID and a counter. Retrying the same operation is always safe: the server returns the first answer.
 - The server only reports a change as done once it's durably stored, including off-site. Until then it answers `PROCESSING`.
@@ -124,7 +124,7 @@ its exact saved request until it has the durable outcome.
 
 Exactly 136 decrypted, unshuffled bytes: personality u32, sanity u16 (zero), checksum u16, then blocks A, B, C and D. The checksum is the sum of the 64 u16 values in bytes 8–135, modulo 65536. Party extras, encrypted forms and automatic repairs are never sent. The full original party image stays in the game's escrow.
 
-The [validator](https://github.com/Sayarinu/DSWT/blob/main/validator/README.md) checks strict Gen IV legality and returns a verdict, the payload hash, reason codes and which games can hold the Pokémon; it never returns a changed Pokémon. A validator failure means "unavailable", not "illegal". The server refuses Eggs and mail; the game refuses ball capsules and keeps your last usable Pokémon.
+The [validator](https://github.com/Sayarinu/DSWT/blob/main/src/validator/README.md) checks strict Gen IV legality and returns a verdict, the payload hash, reason codes and which games can hold the Pokémon; it never returns a changed Pokémon. A validator failure means "unavailable", not "illegal". The server refuses Eggs and mail; the game refuses ball capsules and keeps your last usable Pokémon.
 
 ## Ownership
 
@@ -159,7 +159,7 @@ Each game reserves two unused 64 KiB flash sectors, at `0x30000` and `0x70000`, 
 - **Pending request:** the exact request bytes, saved before the first send and kept unchanged until their outcome is proven.
 - SHA-256 over bytes 0–4059, then ASCII `CMIT`, written last.
 
-Exact offsets are in [`client/core/save-layouts/save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout.json).
+Exact offsets are in [`src/client/core/save-layouts/save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/core/save-layouts/save-layout.json).
 
 Version 2 stores a confirmed custom preference in byte 152 (1 off, 2 on).
 In version 1 the byte is reserved and the preference is unset. The Companion
@@ -179,9 +179,9 @@ Each layout file lists the verified cartridges and the pinned upstream it was ta
 
 | Games | File | Retail blocks per half |
 |---|---|---|
-| Platinum (US Rev 0/1, Europe) | [`save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout.json) | General `0x0–0xCF2C`, boxes to `0x1F110`, 20-byte footers |
-| HeartGold, SoulSilver (US) | [`save-layout-hgss.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout-hgss.json) | General `0x0–0xF628`, boxes `0xF700–0x21A10`, 16-byte footers |
-| Diamond, Pearl (US Rev 5) | [`save-layout-dp.json`](https://github.com/Sayarinu/DSWT/blob/main/client/core/save-layouts/save-layout-dp.json) | General `0x0–0xC100`, boxes to `0x1E2E0`, 20-byte footers |
+| Platinum (US Rev 0/1, Europe) | [`save-layout.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/core/save-layouts/save-layout.json) | General `0x0–0xCF2C`, boxes to `0x1F110`, 20-byte footers |
+| HeartGold, SoulSilver (US) | [`save-layout-hgss.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/core/save-layouts/save-layout-hgss.json) | General `0x0–0xF628`, boxes `0xF700–0x21A10`, 16-byte footers |
+| Diamond, Pearl (US Rev 5) | [`save-layout-dp.json`](https://github.com/Sayarinu/DSWT/blob/main/src/client/core/save-layouts/save-layout-dp.json) | General `0x0–0xC100`, boxes to `0x1E2E0`, 20-byte footers |
 
 The second half mirrors the first at `+0x40000`, and the journal sectors are unused in every game. HeartGold and SoulSilver only save changed PC boxes, so the game marks every box changed before its two saves, and digests treat the box-changed flags as zero. Deleting the save erases the journals too, so it's gated like the other games' delete paths.
 
