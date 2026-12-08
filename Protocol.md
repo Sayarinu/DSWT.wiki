@@ -84,7 +84,7 @@ All integers are unsigned little-endian. IDs and digests are raw 16 and 32 bytes
 
 `WTDS`, version, opcode, body length, request ID, then result u16, refusal u16, the next counter u64 and the durable event high-water mark u64. Only `OK` has a body. Unauthenticated replies show zero counters.
 
-The refusal field says why an offer came back, so the game can tell the player. It is zero unless the reply is version `3` or later and either an `ILLEGAL_POKEMON` reply to Submit or a successful Collect of an offer the server handed back:
+The refusal field says why an offer came back, so the game can tell the player. It is zero unless the reply is version `3` or later and either an `ILLEGAL_POKEMON` reply to Submit or a successful Collect of an offer the server handed back. An `UNAUTHENTICATED` reply to any operation may carry 6 when the server has no such save:
 
 | Value | Reason | Validator codes |
 |---|---|---|
@@ -94,6 +94,7 @@ The refusal field says why an offer came back, so the game can tell the player. 
 | 3 | No other game can hold it | `INCOMPATIBLE_FORM`, `INCOMPATIBLE_GAME` |
 | 4 | Not legal | `ILLEGAL_*`, `INVALID_*` |
 | 5 | Name not allowed | `INAPPROPRIATE_NAME` |
+| 6 | Unknown save: registered with another server, only with `UNAUTHENTICATED` | |
 
 When several codes apply, the first row wins. The server stores the reason with the refused Submit, so a retry replays it.
 

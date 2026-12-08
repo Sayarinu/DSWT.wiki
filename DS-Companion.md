@@ -167,6 +167,7 @@ Errors show a **Support code**. The companion uses these of its own:
 | -28 | The network didn't answer in time | Move closer to it and try again |
 | -29 | The saved network couldn't be deleted from the SD card | Unlock the SD card and choose **Retry**, or delete `_nds/dswt/wifi.cfg` on a computer |
 | -41 | This save is an older copy of one that has traded since, such as a restored backup | It can't trade again. Go back to your newest copy |
+| -42 | This save is registered with a different Wonder Trade server | It can't trade here. Use the save with the build it was registered with |
 | -90 | The backup failed, so nothing was changed | Free space on the SD card and try again |
 
 Other codes are shared with the patched game: -15 and -30 to -34 are a problem with the connection or this save's trade record, and codes below -100 come from the server or a save step. Choose **Retry**; your Pokémon and your place are kept. If it keeps happening, note the code and [open an issue](https://github.com/Sayarinu/DSWT/issues).
