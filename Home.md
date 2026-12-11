@@ -31,3 +31,7 @@ DSWT is a patch. We do not provide any Nintendo files: you need your own copy of
 | **[Retail Ports](Retail-Ports)** | How Wonder Trade is added to other languages and to Black and White |
 | **[Patches and Releases](Patches-and-Releases)** | How patches are made, checked and published |
 | **[Protocol](Protocol)** | How the game and server talk, and how trades stay safe |
+
+## Credits
+
+DSWT is built on many open source and community projects. **[Credits](Credits)** lists them all.
